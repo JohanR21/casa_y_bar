@@ -317,17 +317,13 @@ function closeModal() {
     }, 300);
 }
 
-if (typeof window !== 'undefined') {
-    document.addEventListener('DOMContentLoaded', () => {
-        const style = document.createElement('style');
-        style.innerHTML = `
-            .animate-fade-in { animation: fadeIn 0.4s ease-out forwards; }
-            @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-            .fallback-img { position: relative; background: #111518; }
-            .fallback-img::after { content: "Imagen no disponible"; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: #1A2026; color: #4b5563; font-size: 0.875rem; z-index: 2; }
-        `;
-        document.head.appendChild(style);
-        
-        initMenuRender();
-    });
-}
+const style = document.createElement('style');
+style.innerHTML = `
+    .animate-fade-in { animation: fadeIn 0.4s ease-out forwards; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .fallback-img { position: relative; background: #111518; }
+    .fallback-img::after { content: "Imagen no disponible"; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: #1A2026; color: #4b5563; font-size: 0.875rem; z-index: 2; }
+`;
+document.head.appendChild(style);
+
+initMenuRender();

@@ -100,6 +100,4 @@ const initOrderModule = () => {
 };
 
 // Iniciar al cargar el DOM
-if (typeof window !== 'undefined') {
-    document.addEventListener('DOMContentLoaded', initOrderModule);
-}
+initOrderModule();
