@@ -1,9 +1,13 @@
 import { menuData } from './data.js';
 
+/**
+ * ESTADO GLOBAL DE LA ORDEN
+ * Almacena las opciones seleccionadas por el usuario.
+ */
 export const orderState = {
     entrada: null,
     fondo: {
-        tipo: 'armado', 
+        tipo: 'armado',
         base: null,
         proteina: null,
         especialId: null,
@@ -13,17 +17,38 @@ export const orderState = {
     jugo: null
 };
 
+/**
+ * Utilidad Anti-XSS: Sanitiza texto plano para su inserción segura
+ * en HTML y atributos entrecomillados.
+ */
 const escapeHTML = (str) => {
-    if (!str) return '';
-    return String(str).replace(/[&<>'"]/g, tag => ({
-        '&': '&amp;',
-        '<': '&lt;',
-        '>': '&gt;',
-        "'": '&#39;',
-        '"': '&quot;'
-    }[tag] || tag));
+    if (str === null || str === undefined) return '';
+    return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;')
+        .replace(/`/g, '&#96;')
+        .replace(/\//g, '&#47;');
 };
 
+/**
+ * Valida y sanitiza URLs para evitar esquemas peligrosos como javascript: o data:
+ */
+const sanitizeURL = (url) => {
+    if (!url) return '';
+    const cleanUrl = String(url).trim();
+    // Permite únicamente URLs relativas seguras, https:// o http://
+    if (/^(https?:\/\/|\/|\.\/)/i.test(cleanUrl) && !/^javascript:/i.test(cleanUrl)) {
+        return escapeHTML(cleanUrl);
+    }
+    return 'about:blank';
+};
+
+/**
+ * Función principal de renderizado
+ */
 export function initMenuRender() {
     const container = document.getElementById('menu-container');
     if (!container) return;
@@ -100,15 +125,19 @@ function buildFondoSection() {
                         <button class="menu-option absolute inset-0 z-10 focus:outline-none" data-category="fondo-especial" data-value="${escapeHTML(esp.id)}">
                             <div class="absolute inset-0 border-2 border-wood rounded-xl opacity-0 scale-95 transition-all duration-300 option-selected-ring pointer-events-none"></div>
                         </button>
+                        
                         <div class="relative h-48 bg-dark overflow-hidden">
                             <div class="absolute inset-0 bg-gradient-to-t from-dark-lighter to-transparent z-10"></div>
-                            <img src="${escapeHTML(esp.imagenUrl)}" alt="${escapeHTML(esp.nombre)}" class="w-full h-full object-cover opacity-70 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500 fallback-img">
+                            <!-- APLICACIÓN DE PARCHE DE SEGURIDAD: Uso de sanitizeURL() para atributos src -->
+                            <img src="${sanitizeURL(esp.imagenUrl)}" alt="${escapeHTML(esp.nombre)}" class="w-full h-full object-cover opacity-70 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500 fallback-img">
                         </div>
+                        
                         <div class="p-5 flex-grow flex flex-col justify-between relative z-20 pointer-events-none">
                             <div class="mb-4">
                                 <h4 class="text-xl font-serif text-white mb-2 group-hover:text-wood-light transition-colors">${escapeHTML(esp.nombre)}</h4>
                                 <p class="text-sm text-gray-400 line-clamp-2">${escapeHTML(esp.descripcion)}</p>
                             </div>
+                            
                             <button type="button" class="btn-detalle inline-flex items-center gap-2 text-sm text-wood hover:text-wood-light font-medium uppercase tracking-wider pointer-events-auto z-30 transition-colors w-max" data-id="${escapeHTML(esp.id)}">
                                 Ver detalle 
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -142,16 +171,24 @@ function buildOptionsHTML(category, optionsArray) {
 function attachEventListeners(container) {
     container.addEventListener('click', (e) => {
         const optionBtn = e.target.closest('.menu-option');
-        if (optionBtn) handleOptionSelect(optionBtn);
+        if (optionBtn) {
+            handleOptionSelect(optionBtn);
+        }
 
         const tabBtn = e.target.closest('.fondo-tab');
-        if (tabBtn) handleTabSwitch(tabBtn, container);
+        if (tabBtn) {
+            handleTabSwitch(tabBtn, container);
+        }
 
         const detailBtn = e.target.closest('.btn-detalle');
-        if (detailBtn) openModal(detailBtn.dataset.id);
+        if (detailBtn) {
+            openModal(detailBtn.dataset.id);
+        }
 
         const closeModalBtn = e.target.closest('.btn-close-modal');
-        if (closeModalBtn) closeModal();
+        if (closeModalBtn) {
+            closeModal();
+        }
     });
 
     const modalContainer = document.getElementById('modal-container');
@@ -189,7 +226,7 @@ function handleOptionSelect(button) {
         selectedRing.classList.remove('opacity-0', 'scale-95');
         selectedRing.classList.add('opacity-100', 'scale-100');
     }
-    button.classList.add('border-transparent'); 
+    button.classList.add('border-transparent');
 }
 
 function handleTabSwitch(tabButton, container) {
@@ -231,14 +268,18 @@ function openModal(especialId) {
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
                 </svg>
             </button>
+            
             <div class="relative h-64 bg-dark">
                 <div class="absolute inset-0 bg-gradient-to-t from-dark-surface to-transparent z-10"></div>
-                <img src="${escapeHTML(especial.imagenUrl)}" class="w-full h-full object-cover fallback-img" alt="${escapeHTML(especial.nombre)}">
+                <!-- APLICACIÓN DE PARCHE DE SEGURIDAD: Uso de sanitizeURL() para atributos src -->
+                <img src="${sanitizeURL(especial.imagenUrl)}" class="w-full h-full object-cover fallback-img" alt="${escapeHTML(especial.nombre)}">
             </div>
+            
             <div class="p-6 md:p-8 relative z-20 -mt-10">
                 <span class="inline-block px-3 py-1 bg-wood text-dark text-xs font-bold uppercase tracking-wider rounded-full mb-3">Especialidad</span>
                 <h3 class="text-2xl md:text-3xl font-serif text-white mb-3">${escapeHTML(especial.nombre)}</h3>
                 <p class="text-gray-300 mb-6 leading-relaxed">${escapeHTML(especial.descripcion)}</p>
+                
                 <div class="bg-dark/50 rounded-xl p-5 border border-white/5">
                     <h4 class="text-wood text-sm font-bold uppercase tracking-wider mb-3 flex items-center gap-2">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
@@ -272,17 +313,21 @@ function closeModal() {
     
     setTimeout(() => {
         modalContainer.classList.add('hidden');
-        modalContent.innerHTML = ''; 
+        modalContent.innerHTML = '';
     }, 300);
 }
 
-// Inyección directa de estilos y renderizado
-const style = document.createElement('style');
-style.innerHTML = `
-    .animate-fade-in { animation: fadeIn 0.4s ease-out forwards; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-    .fallback-img { position: relative; background: #111518; }
-    .fallback-img::after { content: "Imagen no disponible"; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: #1A2026; color: #4b5563; font-size: 0.875rem; z-index: 2; }
-`;
-document.head.appendChild(style);
-initMenuRender();
+if (typeof window !== 'undefined') {
+    document.addEventListener('DOMContentLoaded', () => {
+        const style = document.createElement('style');
+        style.innerHTML = `
+            .animate-fade-in { animation: fadeIn 0.4s ease-out forwards; }
+            @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+            .fallback-img { position: relative; background: #111518; }
+            .fallback-img::after { content: "Imagen no disponible"; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: #1A2026; color: #4b5563; font-size: 0.875rem; z-index: 2; }
+        `;
+        document.head.appendChild(style);
+        
+        initMenuRender();
+    });
+}

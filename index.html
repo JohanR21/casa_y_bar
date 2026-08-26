@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Casa y Bar - Comida Casera Premium</title>
     
+    <!-- Política de Seguridad de Contenido (CSP) Estricta -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https://images.unsplash.com data:; connect-src 'self'; base-uri 'self'; form-action 'self' https://api.whatsapp.com; object-src 'none';">
+    
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -177,22 +180,20 @@
         </div>
     </section>
 
-    <!-- Contenedor del Menú donde se inyectarán los platos -->
+    <!-- Contenedor del Menú (Reservado para el próximo módulo) -->
     <section id="menu-container" class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 min-h-[40vh]">
-        <!-- El contenido se generará desde renderMenu.js -->
+        <!-- El contenido del menú se inyectará aquí -->
     </section>
 
     <!-- Footer Simple -->
-    <footer class="mt-auto border-t border-white/5 py-8 pb-32">
+    <footer class="mt-auto border-t border-white/5 py-8">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-gray-500 text-sm">
             &copy; 2026 Casa y Bar. Todos los derechos reservados.
         </div>
     </footer>
 
-    <!-- Scripts de conexión -->
-    <script type="module" src="./js/renderMenu.js"></script>
-    <!-- Scripts de conexión -->
-    <script type="module" src="./js/renderMenu.js"></script>
-    <script type="module" src="./js/order.js"></script> <!-- AGREGA ESTA LÍNEA -->
+
+    <!-- Scripts -->
+    <script type="module" src="renderMenu.js"></script>
 </body>
 </html>
