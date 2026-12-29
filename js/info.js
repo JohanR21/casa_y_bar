@@ -3,6 +3,7 @@ import { getOpenStatus } from './schedule.js';
 import { formatPrice } from './utils.js';
 
 const DAY_NAMES = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+const SCHEMA_DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
 /**
  * [1,2,3,4,5] → "Lunes a Viernes" · [1,3] → "Lunes, Miércoles"
@@ -35,6 +36,47 @@ const renderInfo = () => {
     document.getElementById('map-link').href = `https://www.google.com/maps/search/?api=1&query=${query}`;
 };
 
+/**
+ * Datos del restaurante para buscadores (schema.org), armados desde data.js
+ */
+const renderStructuredData = () => {
+    const { precioMenu, whatsapp, horario, direccion } = menuData.infoBase;
+    const { href } = document.querySelector('link[rel="canonical"]');
+    const script = document.createElement('script');
+    script.type = 'application/ld+json';
+    script.textContent = JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'Restaurant',
+        name: 'Casa y Bar',
+        url: href,
+        image: `${href}images/compartir.jpg`,
+        telephone: whatsapp,
+        priceRange: formatPrice(precioMenu),
+        servesCuisine: 'Comida casera chilena',
+        address: {
+            '@type': 'PostalAddress',
+            streetAddress: direccion.calle,
+            addressLocality: direccion.comuna,
+            addressCountry: 'CL'
+        },
+        openingHoursSpecification: {
+            '@type': 'OpeningHoursSpecification',
+            dayOfWeek: horario.dias.map(dia => SCHEMA_DAYS[dia]),
+            opens: horario.abre,
+            closes: horario.cierra
+        },
+        // Mismo horario de apertura y cierre = cerrado todo el día
+        specialOpeningHoursSpecification: horario.fechasCerradas.map(fecha => ({
+            '@type': 'OpeningHoursSpecification',
+            validFrom: fecha,
+            validThrough: fecha,
+            opens: '00:00',
+            closes: '00:00'
+        }))
+    });
+    document.head.appendChild(script);
+};
+
 const renderStatus = () => {
     const { isOpen, text } = getOpenStatus(menuData.infoBase.horario);
     document.getElementById('status-text').textContent = text;
@@ -46,5 +88,6 @@ const renderStatus = () => {
 };
 
 renderInfo();
+renderStructuredData();
 renderStatus();
 setInterval(renderStatus, 60_000);

@@ -64,6 +64,7 @@ Flujo: clic → `orderStore.setCategory()` → evento `order:change` → `render
 - **Feriados:** `fechasCerradas` en `data.js` solo cubre 2027. Sin renovarla, el sitio dirá "Abierto" en los feriados de 2028.
 - **Categoría nueva del menú:** hay que tocar `data.js`, `state.js` (`createMenu`, `isMenuEmpty`, `getMissingSteps` y `setCategory`), `renderMenu.js` y `message.js`.
 - **Archivos nuevos en la raíz quedan públicos en la web.** Los internos van en `.vercelignore`. `package.json` está ahí a propósito: si Vercel lo viera, intentaría instalar y compilar.
+- **Cambio de dominio:** la dirección completa está en `index.html` (`canonical`, `og:url` y `og:image`). Hay que cambiar las tres.
 
 ## Versión anterior
 

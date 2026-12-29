@@ -64,7 +64,7 @@ Cada tarea es un commit. El orden importa: la fase 1 arregla lo que ya ven los c
 |---|---|---|
 | T3.1 ✅ | Tailwind compilado a un CSS propio y fuentes locales | No hay scripts externos y la CSP queda sin `unsafe-inline` en scripts |
 | T3.2 ✅ | Accesibilidad: foco visible, estados, nombres y contraste | Pedido completo solo con teclado; contraste mínimo 4,5 |
-| T3.3 | Descripción, imagen para compartir, ícono y datos de restaurante | La vista previa del enlace muestra foto, nombre y descripción |
+| T3.3 ✅ | Descripción, imagen para compartir, ícono y datos de restaurante | La vista previa del enlace muestra foto, nombre y descripción |
 | T3.4 | Pruebas automáticas de `state.js` y del mensaje | `node --test` pasa |
 
 ### Fase 4 · Contenido real y entrega
@@ -93,7 +93,7 @@ Que el restaurante edite el menú sin tocar código (planilla de Google o panel 
 - ⟨verificar⟩ Precio $10.990 y horario de 12:30 a 16:00. Confirmado: no abren feriados ni fines de semana.
 - ⟨verificar⟩ Número de WhatsApp. Confirmado: la comuna es Las Condes.
 - ⟨verificar⟩ Platos vigentes. Las dos versiones traen menús distintos.
-- ⟨verificar⟩ Nombre oficial: el sitio mezcla "Casa y Bar" y "Casa & Bar".
+- ⟨verificar⟩ Nombre oficial: los textos usan "Casa y Bar" y el logo "Casa & Bar".
 - ⟨verificar⟩ Despacho a Las Condes, Lo Barnechea y Vitacura, como proponía la primera versión, y su costo.
 - ⟨verificar⟩ Si están en Uber Eats, el enlace real del local.
 - Fotos propias: portada, pastel de choclo y cazuela.
