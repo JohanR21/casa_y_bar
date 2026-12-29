@@ -1,0 +1,58 @@
+# Casa y Bar · guía del proyecto
+
+Sitio de una página para un restaurante de menú del día en Cantagallo (Las Condes). El cliente arma su menú y envía el pedido por WhatsApp. No hay backend, base de datos ni pago en línea: se paga por transferencia, coordinada en el chat.
+
+- **Producción:** https://casa-y-bar.vercel.app
+- **Plan de trabajo y estado:** [docs/PLAN.md](docs/PLAN.md). Léelo antes de empezar una tarea y actualiza su estado al cerrarla.
+
+## Antes de tocar nada
+
+- **`git push` a `main` publica en producción** (Vercel despliega solo). Nunca sin pedido explícito.
+- **El repo de GitHub es público.** Nada de datos bancarios, claves ni datos de clientes en el código o los documentos.
+- **No inventar datos del negocio** (precio, horario, platos, comunas, costos de despacho). Si falta uno, se marca ⟨verificar⟩ y se pregunta.
+
+## Correr en local
+
+```bash
+python3 -m http.server 8123 --bind 127.0.0.1
+```
+
+Abrir http://localhost:8123. Con doble clic en `index.html` no funciona: los módulos ES necesitan un servidor. No hay `npm install`, compilación ni tests automáticos.
+
+## Cómo está armado
+
+| Archivo | Qué hace |
+|---|---|
+| `index.html` | Portada, datos prácticos, configuración de Tailwind (colores y fuentes) y CSP |
+| `js/data.js` | Los datos del menú. Es lo único que se edita para cambiar platos |
+| `js/state.js` | `orderStore`: el pedido actual, y `isComplete()` |
+| `js/renderMenu.js` | Dibuja el menú, maneja clics, pestañas y el modal de detalle |
+| `js/order.js` | Barra inferior y mensaje de WhatsApp |
+
+Flujo: clic → `orderStore.setCategory()` → evento `order:change` → `order.js` muestra u oculta la barra. Los módulos se comunican solo por `orderStore`; ninguno simula clics ni lee el pedido desde el DOM.
+
+## Reglas al programar
+
+- JavaScript puro con módulos ES. Sin frameworks salvo que el plan lo decida.
+- Funciones y variables en inglés; términos del menú (`entrada`, `fondo`, `postre`) en español, como ya está. Textos visibles, comentarios y commits en español de Chile.
+- Todo dato que entre a un `innerHTML` pasa por `escapeHTML()`, y toda URL por `sanitizeURL()`. En el mensaje de WhatsApp se usa `encodeURIComponent`, no `escapeHTML`.
+- Colores de marca: `dark` (fondos) y `wood` (acento). Títulos en Playfair Display, texto en Inter.
+- Diseñar primero para 375 px: el pedido se hace desde el celular.
+
+## Trampas conocidas
+
+- **CSP:** está en un `<meta>` de `index.html` y parte de `default-src 'none'`. Un recurso externo nuevo (mapa, analítica, imagen) queda bloqueado hasta agregar su dominio ahí.
+- **Categoría nueva del menú:** hay que tocar `data.js`, `state.js` (`setCategory` e `isComplete`), `renderMenu.js` y el mensaje en `order.js`.
+- **Datos repetidos:** el precio está en `data.js` y también escrito en `index.html`; el horario está dos veces en `index.html`. Cambiar todos (se corrige en T1.3).
+- **Archivos nuevos en la raíz quedan públicos en la web.** Los internos van en `.vercelignore`.
+
+## Versión anterior
+
+`~/Escritorio/casa-y-bar/` (fuera de este repo) es la primera versión. Tenía agotados, cantidad, nombre, retiro o despacho y enlace a Uber Eats. Sirve como referencia de funciones; no se edita ni se copia tal cual.
+
+## Comprobar antes de cerrar una tarea
+
+1. Pedido completo a 375 px con cada tipo de fondo (armado, especialidad, vegetariano), revisando el texto que llega a WhatsApp. No enviar el mensaje: es el número real del restaurante.
+2. El mismo recorrido solo con teclado.
+3. Consola sin errores ni recursos en 404.
+4. Vista de escritorio a 1280 px.
