@@ -31,6 +31,12 @@ npm run css
 
 Cambiar platos, precios u horario en `data.js` no necesita nada de esto.
 
+**Pruebas** (horario, pedido, mensaje y formato de `data.js`), sin instalar nada:
+
+```bash
+node --test
+```
+
 ## Cómo está armado
 
 | Archivo | Qué hace |
@@ -72,7 +78,8 @@ Flujo: clic → `orderStore.setCategory()` → evento `order:change` → `render
 
 ## Comprobar antes de cerrar una tarea
 
-1. Pedido completo a 375 px con cada tipo de fondo (armado, especialidad, vegetariano), revisando el texto que llega a WhatsApp. No enviar el mensaje: es el número real del restaurante.
-2. El mismo recorrido solo con teclado.
-3. Consola sin errores ni recursos en 404.
-4. Vista de escritorio a 1280 px.
+1. `node --test` sin fallas.
+2. Pedido completo a 375 px con cada tipo de fondo (armado, especialidad, vegetariano), revisando el texto que llega a WhatsApp. No enviar el mensaje: es el número real del restaurante.
+3. El mismo recorrido solo con teclado.
+4. Consola sin errores ni recursos en 404.
+5. Vista de escritorio a 1280 px.

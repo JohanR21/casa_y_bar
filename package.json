@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "test": "node --test",
     "css": "tailwindcss -i src/styles.css -o css/styles.css --minify",
     "css:watch": "tailwindcss -i src/styles.css -o css/styles.css --watch"
   },
