@@ -45,7 +45,7 @@ const buildDialog = () => {
     const dialog = document.createElement('dialog');
     dialog.id = 'summary-dialog';
     dialog.setAttribute('aria-labelledby', 'summary-title');
-    dialog.className = 'bg-dark-surface text-white border border-wood/20 rounded-2xl p-0 w-[calc(100%-2rem)] max-w-lg max-h-[90dvh] overflow-y-auto shadow-2xl backdrop:bg-black/80 outline-none';
+    dialog.className = 'bg-dark-surface text-white border border-wood/20 rounded-2xl p-0 w-[calc(100%-2rem)] max-w-lg max-h-[90dvh] overflow-y-auto shadow-2xl backdrop:bg-black/80';
     dialog.innerHTML = `
         <div class="p-5 sm:p-8">
             <div class="flex items-center justify-between gap-4 mb-5">

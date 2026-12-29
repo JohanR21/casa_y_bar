@@ -12,12 +12,14 @@ import { formatPrice } from './utils.js';
 const buildFloatingBar = () => {
     const bar = document.createElement('div');
     bar.id = 'checkout-bar';
+    bar.setAttribute('role', 'region');
+    bar.setAttribute('aria-label', 'Resumen del pedido');
     bar.inert = true; // Oculta también para teclado y lectores de pantalla
     bar.className = 'fixed bottom-0 left-0 w-full bg-dark/95 backdrop-blur-md border-t border-wood/30 p-4 transform translate-y-full transition-transform duration-500 z-50 shadow-[0_-15px_40px_-10px_rgba(0,0,0,0.7)] flex justify-center';
     bar.innerHTML = `
         <div class="max-w-7xl w-full sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-3 sm:gap-4">
             <div class="text-center sm:text-left">
-                <p class="text-lg font-serif font-bold text-white"><span id="checkout-count"></span> · <span id="checkout-total" class="text-wood"></span></p>
+                <p aria-live="polite" class="text-lg font-serif font-bold text-white"><span id="checkout-count"></span> · <span id="checkout-total" class="text-wood"></span></p>
                 <p id="checkout-status" class="text-sm text-wood-light" hidden></p>
             </div>
             <div class="flex w-full sm:w-auto gap-3">

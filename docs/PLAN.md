@@ -63,7 +63,7 @@ Cada tarea es un commit. El orden importa: la fase 1 arregla lo que ya ven los c
 | Tarea | Qué se hace | Lista cuando |
 |---|---|---|
 | T3.1 ✅ | Tailwind compilado a un CSS propio y fuentes locales | No hay scripts externos y la CSP queda sin `unsafe-inline` en scripts |
-| T3.2 | Accesibilidad: foco visible, estados, nombres y contraste | Pedido completo solo con teclado; contraste mínimo 4,5 |
+| T3.2 ✅ | Accesibilidad: foco visible, estados, nombres y contraste | Pedido completo solo con teclado; contraste mínimo 4,5 |
 | T3.3 | Descripción, imagen para compartir, ícono y datos de restaurante | La vista previa del enlace muestra foto, nombre y descripción |
 | T3.4 | Pruebas automáticas de `state.js` y del mensaje | `node --test` pasa |
 

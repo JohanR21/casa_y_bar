@@ -30,7 +30,7 @@
             <div class="flex items-center gap-6">
                 <!-- Horario (Hidden on mobile) -->
                 <div class="hidden md:flex items-center gap-2 text-sm text-gray-300">
-                    <svg class="w-4 h-4 text-wood" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg aria-hidden="true" class="w-4 h-4 text-wood" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                     </svg>
                     <span data-info="horas"></span>
@@ -38,7 +38,7 @@
                 
                 <!-- Botón Ubicación -->
                 <a href="#ubicacion" aria-label="Ver ubicación" class="inline-flex items-center gap-2 text-sm font-medium text-wood hover:text-wood-light transition-colors px-4 py-2 rounded-full border border-wood/30 hover:border-wood/80 bg-wood/5">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
                     </svg>
@@ -47,6 +47,8 @@
             </div>
         </div>
     </header>
+
+    <main class="flex-grow">
 
     <!-- Hero Section -->
     <section class="relative pt-20 flex-grow flex items-center min-h-[90vh]">
@@ -77,20 +79,20 @@
                         <span class="text-3xl md:text-4xl font-semibold text-wood" data-info="precio"></span>
                     </div>
                     <div class="flex flex-wrap gap-3 text-sm md:text-base text-gray-300">
-                        <span class="flex items-center gap-1.5"><svg class="w-4 h-4 text-wood" fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"></path></svg> Entrada</span>
+                        <span class="flex items-center gap-1.5"><svg aria-hidden="true" class="w-4 h-4 text-wood" fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"></path></svg> Entrada</span>
                         <span class="text-wood/50">•</span>
-                        <span class="flex items-center gap-1.5"><svg class="w-4 h-4 text-wood" fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"></path></svg> Fondo</span>
+                        <span class="flex items-center gap-1.5"><svg aria-hidden="true" class="w-4 h-4 text-wood" fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"></path></svg> Fondo</span>
                         <span class="text-wood/50">•</span>
-                        <span class="flex items-center gap-1.5"><svg class="w-4 h-4 text-wood" fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"></path></svg> Postre</span>
+                        <span class="flex items-center gap-1.5"><svg aria-hidden="true" class="w-4 h-4 text-wood" fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"></path></svg> Postre</span>
                         <span class="text-wood/50">•</span>
-                        <span class="flex items-center gap-1.5"><svg class="w-4 h-4 text-wood" fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"></path></svg> Jugo</span>
+                        <span class="flex items-center gap-1.5"><svg aria-hidden="true" class="w-4 h-4 text-wood" fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"></path></svg> Jugo</span>
                     </div>
                 </div>
 
                 <!-- CTA -->
                 <a href="#menu-container" class="inline-flex items-center justify-center w-full sm:w-auto px-8 py-4 text-lg font-medium text-dark bg-wood hover:bg-wood-light rounded-xl transition-all duration-300 transform hover:-translate-y-1 shadow-lg shadow-wood/20 group">
                     Armar mi menú de hoy
-                    <svg class="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg aria-hidden="true" class="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
                     </svg>
                 </a>
@@ -105,7 +107,7 @@
             <!-- Info 1: Horario -->
             <div class="flex items-start gap-4 p-6 rounded-2xl bg-dark-surface border border-white/5 shadow-xl">
                 <div class="w-12 h-12 rounded-full bg-wood/10 flex items-center justify-center flex-shrink-0">
-                    <svg class="w-6 h-6 text-wood" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg aria-hidden="true" class="w-6 h-6 text-wood" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                     </svg>
                 </div>
@@ -118,7 +120,7 @@
             <!-- Info 2: Ubicación -->
             <div class="flex items-start gap-4 p-6 rounded-2xl bg-dark-surface border border-white/5 shadow-xl">
                 <div class="w-12 h-12 rounded-full bg-wood/10 flex items-center justify-center flex-shrink-0">
-                    <svg class="w-6 h-6 text-wood" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg aria-hidden="true" class="w-6 h-6 text-wood" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
                     </svg>
@@ -134,7 +136,7 @@
             <div class="flex items-start gap-4 p-6 rounded-2xl bg-dark-surface border border-wood/30 shadow-xl shadow-wood/5 relative overflow-hidden">
                 <div class="absolute top-0 right-0 w-24 h-24 bg-wood/5 rounded-bl-full"></div>
                 <div class="w-12 h-12 rounded-full bg-wood/10 flex items-center justify-center flex-shrink-0 relative z-10">
-                    <svg class="w-6 h-6 text-wood" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg aria-hidden="true" class="w-6 h-6 text-wood" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path>
                     </svg>
                 </div>
@@ -147,14 +149,16 @@
         </div>
     </section>
 
-    <!-- Contenedor del Menú (Reservado para el próximo módulo) -->
+    <!-- Contenedor del Menú -->
     <section id="menu-container" class="scroll-mt-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 min-h-[40vh]">
         <!-- El contenido del menú se inyectará aquí -->
     </section>
 
+    </main>
+
     <!-- Footer Simple -->
     <footer class="mt-auto border-t border-white/5 py-8">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-gray-500 text-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-gray-400 text-sm">
             &copy; 2026 Casa y Bar. Todos los derechos reservados.
         </div>
     </footer>
