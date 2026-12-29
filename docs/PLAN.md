@@ -73,7 +73,7 @@ Cada tarea es un commit. El orden importa: la fase 1 arregla lo que ya ven los c
 |---|---|---|
 | T4.1 | Fotos reales, optimizadas (portada y especialidades) | Ninguna imagen de banco de fotos |
 | T4.2 | Dominio propio, si el restaurante lo quiere | El sitio abre en el dominio con HTTPS |
-| T4.3 | Guía de una página para cambiar el menú del día | Otra persona cambia un plato sin ayuda |
+| T4.3 ✅ | Guía de una página para cambiar el menú del día | Otra persona cambia un plato sin ayuda |
 
 ### Más adelante, solo si hace falta
 
@@ -96,6 +96,7 @@ Que el restaurante edite el menú sin tocar código (planilla de Google o panel 
 - ⟨verificar⟩ Nombre oficial: los textos usan "Casa y Bar" y el logo "Casa & Bar".
 - ⟨verificar⟩ Despacho a Las Condes, Lo Barnechea y Vitacura, como proponía la primera versión, y su costo.
 - ⟨verificar⟩ Si están en Uber Eats, el enlace real del local.
+- Alojamiento: revisar las condiciones del plan de Vercel antes de usar el sitio como comercial.
 - Fotos propias: portada, pastel de choclo y cazuela.
 
 ## Estado
@@ -106,4 +107,4 @@ Que el restaurante edite el menú sin tocar código (planilla de Google o panel 
 | Fase 1 | Lista (29-12-2026), sin publicar |
 | Fase 2 | Lista (29-12-2026), sin publicar |
 | Fase 3 | Lista (29-12-2026), sin publicar |
-| Fase 4 | Pendiente (depende de fotos y datos del restaurante) |
+| Fase 4 | Guía lista. Faltan fotos reales, dominio y los datos por confirmar |
