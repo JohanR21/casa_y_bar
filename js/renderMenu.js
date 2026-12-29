@@ -36,6 +36,16 @@ const buildOptionButton = (category, opt) => `
     </button>
 `;
 
+const DISH_PLACEHOLDER = `
+    <div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-dark-lighter to-dark" aria-hidden="true">
+        <svg class="w-14 h-14 text-wood/50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M6 3v5a3 3 0 006 0V3M9 3v18M18 21V3c-2.5 1.5-3.5 4.5-3.5 9H18"></path></svg>
+    </div>
+`;
+
+const buildDishImage = (especial, imgClass) => especial.imagenUrl
+    ? `<img src="${sanitizeURL(especial.imagenUrl)}" alt="${escapeHTML(especial.nombre)}" loading="lazy" class="dish-image w-full h-full object-cover ${imgClass}">`
+    : DISH_PLACEHOLDER;
+
 const buildSection = (stepNumber, title, contentHTML) => `
     <section class="bg-dark-surface border border-white/5 rounded-2xl p-6 md:p-8 shadow-xl relative overflow-hidden">
         <h3 class="text-xl md:text-2xl font-serif text-white mb-6 flex items-center gap-3 relative z-10">
@@ -58,7 +68,7 @@ const buildFondoSection = () => {
             </button>
             <div class="relative h-48 bg-dark overflow-hidden">
                 <div class="absolute inset-0 bg-gradient-to-t from-dark-lighter to-transparent z-10"></div>
-                <img src="${sanitizeURL(esp.imagenUrl)}" alt="${escapeHTML(esp.nombre)}" loading="lazy" class="w-full h-full object-cover opacity-70 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500">
+                ${buildDishImage(esp, 'opacity-70 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500')}
             </div>
             <div class="p-5 flex-grow flex flex-col justify-between relative z-20 pointer-events-none">
                 <div class="mb-4">
@@ -174,7 +184,7 @@ const openModal = (especialId) => {
             </button>
             <div class="relative h-64 bg-dark">
                 <div class="absolute inset-0 bg-gradient-to-t from-dark-surface to-transparent z-10"></div>
-                <img src="${sanitizeURL(especial.imagenUrl)}" class="w-full h-full object-cover" alt="${escapeHTML(especial.nombre)}">
+                ${buildDishImage(especial, '')}
             </div>
             <div class="p-6 md:p-8 relative z-20 -mt-10">
                 <span class="inline-block px-3 py-1 bg-wood text-dark text-xs font-bold uppercase tracking-wider rounded-full mb-3">Especialidad</span>
@@ -218,6 +228,13 @@ export function initMenuRender() {
             ${buildSection('4', 'Jugos', `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">${menuData.jugos.map(opt => buildOptionButton('jugo', opt)).join('')}</div>`)}
         </div>
     `;
+
+    // Si una foto no carga, se reemplaza por el ícono. 'error' no burbujea: se escucha en captura.
+    document.addEventListener('error', (e) => {
+        if (e.target instanceof HTMLImageElement && e.target.matches('.dish-image')) {
+            e.target.outerHTML = DISH_PLACEHOLDER;
+        }
+    }, true);
 
     // Delegación centralizada de eventos
     container.addEventListener('click', (e) => {
