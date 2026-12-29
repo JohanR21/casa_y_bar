@@ -6,9 +6,18 @@ export const menuData = {
     // ==========================================
     // 1. INFORMACIÓN GENERAL DEL RESTAURANTE
     // ==========================================
-   infoBase: {
+    infoBase: {
         precioMenuCompleto: "$10.990",
-        whatsapp: "+56963045539"
+        whatsapp: "+56963045539",
+        horario: {
+            dias: [1, 2, 3, 4, 5], // 0 = domingo, 1 = lunes … 6 = sábado
+            abre: "12:30",
+            cierra: "16:00"
+        },
+        direccion: {
+            lugar: "Cantagallo",
+            calle: "Av. Las Condes 12251, Local 75"
+        }
     },
 
     // ==========================================

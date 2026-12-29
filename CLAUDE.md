@@ -24,7 +24,8 @@ Abrir http://localhost:8123. Con doble clic en `index.html` no funciona: los mó
 | Archivo | Qué hace |
 |---|---|
 | `index.html` | Portada, datos prácticos, configuración de Tailwind (colores y fuentes) y CSP |
-| `js/data.js` | Los datos del menú. Es lo único que se edita para cambiar platos |
+| `js/data.js` | Menú, precio, horario, dirección y WhatsApp. Es lo único que se edita para cambiar datos |
+| `js/info.js` | Escribe precio, horario y dirección en los `[data-info]` de `index.html` |
 | `js/state.js` | `orderStore`: el pedido actual, y `isComplete()` |
 | `js/renderMenu.js` | Dibuja el menú, maneja clics, pestañas y el modal de detalle |
 | `js/order.js` | Barra inferior y mensaje de WhatsApp |
@@ -43,7 +44,6 @@ Flujo: clic → `orderStore.setCategory()` → evento `order:change` → `order.
 
 - **CSP:** está en un `<meta>` de `index.html` y parte de `default-src 'none'`. Un recurso externo nuevo (mapa, analítica, imagen) queda bloqueado hasta agregar su dominio ahí.
 - **Categoría nueva del menú:** hay que tocar `data.js`, `state.js` (`setCategory` e `isComplete`), `renderMenu.js` y el mensaje en `order.js`.
-- **Datos repetidos:** el precio está en `data.js` y también escrito en `index.html`; el horario está dos veces en `index.html`. Cambiar todos (se corrige en T1.3).
 - **Archivos nuevos en la raíz quedan públicos en la web.** Los internos van en `.vercelignore`.
 
 ## Versión anterior

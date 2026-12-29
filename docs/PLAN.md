@@ -46,7 +46,7 @@ Cada tarea es un commit. El orden importa: la fase 1 arregla lo que ya ven los c
 |---|---|---|
 | T1.1 ✅ | Tarjeta digna sin foto cuando falta la imagen (F1) | No hay imágenes rotas ni 404 |
 | T1.2 ✅ | Barra oculta inaccesible, validación al enviar y espacio para el pie (F2, F3) | Es imposible enviar un pedido incompleto |
-| T1.3 | Precio, horario y dirección salen solo de `data.js` | Cambiar el precio en un lugar lo cambia en todo el sitio |
+| T1.3 ✅ | Precio, horario y dirección salen solo de `data.js` | Cambiar el precio en un lugar lo cambia en todo el sitio |
 | T1.4 | Aviso abierto/cerrado con hora de Chile, y enlace a Google Maps (F4, F5) | Probado dentro del horario, fuera y en fin de semana |
 
 ### Fase 2 · Completar el pedido
