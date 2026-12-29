@@ -11,12 +11,14 @@ export const menuData = {
         whatsapp: "+56963045539",
         horario: {
             dias: [1, 2, 3, 4, 5], // 0 = domingo, 1 = lunes … 6 = sábado
-            abre: "12:30",
-            cierra: "16:00"
+            abre: "12:30", // Siempre HH:MM en 24 horas, con cero inicial (09:00)
+            cierra: "16:00",
+            fechasCerradas: [] // Feriados o vacaciones sin atención, como "2027-01-01"
         },
         direccion: {
             lugar: "Cantagallo",
-            calle: "Av. Las Condes 12251, Local 75"
+            calle: "Av. Las Condes 12251, Local 75",
+            comuna: "Las Condes" // Se usa para buscar en Google Maps
         }
     },
 

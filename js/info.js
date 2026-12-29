@@ -1,4 +1,5 @@
 import { menuData } from './data.js';
+import { getOpenStatus } from './schedule.js';
 
 const DAY_NAMES = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
 
@@ -28,6 +29,21 @@ const renderInfo = () => {
     document.querySelectorAll('[data-info]').forEach(el => {
         el.textContent = values[el.dataset.info] ?? '';
     });
+
+    const query = encodeURIComponent(`${direccion.calle}, ${direccion.comuna}, Chile`);
+    document.getElementById('map-link').href = `https://www.google.com/maps/search/?api=1&query=${query}`;
+};
+
+const renderStatus = () => {
+    const { isOpen, text } = getOpenStatus(menuData.infoBase.horario);
+    document.getElementById('status-text').textContent = text;
+
+    const dot = document.getElementById('status-dot');
+    dot.classList.toggle('bg-wood', isOpen);
+    dot.classList.toggle('animate-pulse', isOpen);
+    dot.classList.toggle('bg-gray-500', !isOpen);
 };
 
 renderInfo();
+renderStatus();
+setInterval(renderStatus, 60_000);

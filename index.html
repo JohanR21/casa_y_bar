@@ -71,7 +71,7 @@
                 </div>
                 
                 <!-- Botón Ubicación -->
-                <a href="#ubicacion" class="inline-flex items-center gap-2 text-sm font-medium text-wood hover:text-wood-light transition-colors px-4 py-2 rounded-full border border-wood/30 hover:border-wood/80 bg-wood/5">
+                <a href="#ubicacion" aria-label="Ver ubicación" class="inline-flex items-center gap-2 text-sm font-medium text-wood hover:text-wood-light transition-colors px-4 py-2 rounded-full border border-wood/30 hover:border-wood/80 bg-wood/5">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
@@ -94,8 +94,8 @@
             <div class="max-w-2xl">
                 <!-- Highlight Badge -->
                 <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 backdrop-blur-sm mb-6">
-                    <span class="w-2 h-2 rounded-full bg-wood animate-pulse"></span>
-                    <span class="text-sm text-gray-200 tracking-wide uppercase font-medium">Menú del Día Disponible</span>
+                    <span id="status-dot" class="w-2 h-2 rounded-full shrink-0"></span>
+                    <span id="status-text" class="text-sm text-gray-200 tracking-wide font-medium"></span>
                 </div>
                 
                 <!-- Título -->
@@ -133,7 +133,7 @@
     </section>
 
     <!-- Barra de Información Práctica -->
-    <section id="ubicacion" class="relative z-20 -mt-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16">
+    <section id="ubicacion" class="scroll-mt-28 relative z-20 -mt-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16">
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-6">
             
             <!-- Info 1: Horario -->
@@ -160,6 +160,7 @@
                 <div>
                     <h3 class="text-white font-medium text-lg mb-1">Ubicación</h3>
                     <p class="text-gray-400 text-sm"><span data-info="lugar"></span><br/><span data-info="calle"></span></p>
+                    <a id="map-link" target="_blank" rel="noopener noreferrer" class="inline-block mt-2 text-sm font-medium text-wood hover:text-wood-light underline underline-offset-4 transition-colors">Cómo llegar</a>
                 </div>
             </div>
 
@@ -181,7 +182,7 @@
     </section>
 
     <!-- Contenedor del Menú (Reservado para el próximo módulo) -->
-    <section id="menu-container" class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 min-h-[40vh]">
+    <section id="menu-container" class="scroll-mt-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 min-h-[40vh]">
         <!-- El contenido del menú se inyectará aquí -->
     </section>
 

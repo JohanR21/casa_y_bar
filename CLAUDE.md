@@ -25,7 +25,8 @@ Abrir http://localhost:8123. Con doble clic en `index.html` no funciona: los mó
 |---|---|
 | `index.html` | Portada, datos prácticos, configuración de Tailwind (colores y fuentes) y CSP |
 | `js/data.js` | Menú, precio, horario, dirección y WhatsApp. Es lo único que se edita para cambiar datos |
-| `js/info.js` | Escribe precio, horario y dirección en los `[data-info]` de `index.html` |
+| `js/info.js` | Escribe en `index.html` precio, horario y dirección (`[data-info]`), el estado abierto/cerrado y el enlace al mapa |
+| `js/schedule.js` | `getOpenStatus()`: abierto o cerrado según la hora de Chile, no la del visitante |
 | `js/state.js` | `orderStore`: el pedido actual, y `isComplete()` |
 | `js/renderMenu.js` | Dibuja el menú, maneja clics, pestañas y el modal de detalle |
 | `js/order.js` | Barra inferior y mensaje de WhatsApp |
