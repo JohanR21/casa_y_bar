@@ -7,6 +7,7 @@ import { orderStore } from './state.js';
 const buildFloatingBar = () => {
     const bar = document.createElement('div');
     bar.id = 'checkout-bar';
+    bar.inert = true; // Oculta también para teclado y lectores de pantalla
     bar.className = 'fixed bottom-0 left-0 w-full bg-dark/95 backdrop-blur-md border-t border-wood/30 p-4 transform translate-y-full transition-transform duration-500 z-50 shadow-[0_-15px_40px_-10px_rgba(0,0,0,0.7)] flex justify-center';
     
     // Escapar el precio que viene de la data
@@ -71,13 +72,22 @@ export const initOrderModule = () => {
     const bar = buildFloatingBar();
     const btnWhatsapp = bar.querySelector('#btn-whatsapp');
 
+    // Deja espacio al final de la página para que la barra no tape el pie
+    const reserveBarSpace = () => {
+        document.body.style.paddingBottom = orderStore.isComplete() ? `${bar.offsetHeight}px` : '';
+    };
+
     // Suscripción declarativa al estado (sin setTimeout ni clicks al DOM)
     orderStore.addEventListener('order:change', () => {
         const isComplete = orderStore.isComplete();
         bar.classList.toggle('translate-y-full', !isComplete);
+        bar.inert = !isComplete;
+        reserveBarSpace();
     });
+    window.addEventListener('resize', reserveBarSpace);
 
     btnWhatsapp?.addEventListener('click', () => {
+        if (!orderStore.isComplete()) return;
         const message = encodeURIComponent(formatOrderMessage(orderStore.state));
         const phone = menuData.infoBase.whatsapp.replace(/\D/g, '');
         window.open(`https://wa.me/${phone}?text=${message}`, '_blank', 'noopener,noreferrer');
