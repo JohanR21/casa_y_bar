@@ -44,6 +44,7 @@ Flujo: clic → `orderStore.setCategory()` → evento `order:change` → `order.
 ## Trampas conocidas
 
 - **CSP:** está en un `<meta>` de `index.html` y parte de `default-src 'none'`. Un recurso externo nuevo (mapa, analítica, imagen) queda bloqueado hasta agregar su dominio ahí.
+- **Feriados:** `fechasCerradas` en `data.js` solo cubre 2027. Sin renovarla, el sitio dirá "Abierto" en los feriados de 2028.
 - **Categoría nueva del menú:** hay que tocar `data.js`, `state.js` (`setCategory` e `isComplete`), `renderMenu.js` y el mensaje en `order.js`.
 - **Archivos nuevos en la raíz quedan públicos en la web.** Los internos van en `.vercelignore`.
 

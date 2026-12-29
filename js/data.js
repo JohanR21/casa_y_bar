@@ -13,12 +13,24 @@ export const menuData = {
             dias: [1, 2, 3, 4, 5], // 0 = domingo, 1 = lunes … 6 = sábado
             abre: "12:30", // Siempre HH:MM en 24 horas, con cero inicial (09:00)
             cierra: "16:00",
-            fechasCerradas: [] // Feriados o vacaciones sin atención, como "2027-01-01"
+            // Feriados nacionales que caen de lunes a viernes. Renovar la lista cada año.
+            fechasCerradas: [
+                "2027-01-01", // Año Nuevo
+                "2027-03-26", // Viernes Santo
+                "2027-05-21", // Glorias Navales
+                "2027-06-21", // Pueblos Indígenas
+                "2027-06-28", // San Pedro y San Pablo
+                "2027-07-16", // Virgen del Carmen
+                "2027-09-17", // Feriado adicional de Fiestas Patrias
+                "2027-10-11", // Encuentro de Dos Mundos
+                "2027-11-01", // Todos los Santos
+                "2027-12-08"  // Inmaculada Concepción
+            ]
         },
         direccion: {
             lugar: "Cantagallo",
             calle: "Av. Las Condes 12251, Local 75",
-            comuna: "Las Condes" // Se usa para buscar en Google Maps
+            comuna: "Las Condes"
         }
     },
 

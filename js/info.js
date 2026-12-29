@@ -22,7 +22,7 @@ const renderInfo = () => {
         precio: precioMenuCompleto,
         dias: formatDays(horario.dias),
         horas: `${horario.abre} a ${horario.cierra} hrs`,
-        lugar: direccion.lugar,
+        lugar: `${direccion.lugar}, ${direccion.comuna}`,
         calle: direccion.calle
     };
 

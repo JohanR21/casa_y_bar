@@ -90,8 +90,8 @@ Que el restaurante edite el menú sin tocar código (planilla de Google o panel 
 
 ## Por confirmar con el restaurante
 
-- ⟨verificar⟩ Precio $10.990, horario (lunes a viernes, 12:30 a 16:00) y feriados.
-- ⟨verificar⟩ Número de WhatsApp y dirección publicados.
+- ⟨verificar⟩ Precio $10.990 y horario de 12:30 a 16:00. Confirmado: no abren feriados ni fines de semana.
+- ⟨verificar⟩ Número de WhatsApp. Confirmado: la comuna es Las Condes.
 - ⟨verificar⟩ Platos vigentes. Las dos versiones traen menús distintos.
 - ⟨verificar⟩ Nombre oficial: el sitio mezcla "Casa y Bar" y "Casa & Bar".
 - ⟨verificar⟩ Despacho a Las Condes, Lo Barnechea y Vitacura, como proponía la primera versión, y su costo.
