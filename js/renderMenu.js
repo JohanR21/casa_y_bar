@@ -71,12 +71,12 @@ const buildFondoSection = () => {
 
     return buildSection('2', 'Plato de Fondo', `
         <div class="flex flex-wrap gap-2 mb-8 border-b border-white/10 pb-4" role="tablist">
-            <button role="tab" aria-selected="true" class="fondo-tab active px-5 py-2.5 rounded-xl bg-wood text-dark font-medium transition-all shadow-lg shadow-wood/20" data-tab="armado">Arma tu plato</button>
-            <button role="tab" aria-selected="false" class="fondo-tab px-5 py-2.5 rounded-xl bg-white/5 text-gray-400 hover:text-white hover:bg-white/10 transition-all border border-transparent" data-tab="especial">Especialidades</button>
-            <button role="tab" aria-selected="false" class="fondo-tab px-5 py-2.5 rounded-xl bg-white/5 text-gray-400 hover:text-white hover:bg-white/10 transition-all border border-transparent" data-tab="vegetariano">Vegetariano</button>
+            <button role="tab" class="fondo-tab" data-tab="armado">Arma tu plato</button>
+            <button role="tab" class="fondo-tab" data-tab="especial">Especialidades</button>
+            <button role="tab" class="fondo-tab" data-tab="vegetariano">Vegetariano</button>
         </div>
 
-        <div id="tab-armado" class="tab-content block">
+        <div id="tab-armado" class="tab-content">
             <div class="mb-4 text-sm font-medium text-wood uppercase tracking-wider flex items-center gap-2">
                 <div class="w-1.5 h-1.5 rounded-full bg-wood"></div> Elige tu Base
             </div>
@@ -109,43 +109,57 @@ const buildFondoSection = () => {
 // ==========================================
 // CONTROLADORES DE INTERACCIÓN
 // ==========================================
-const handleOptionSelect = (button, container) => {
-    const { category, value } = button.dataset;
-    orderStore.setCategory(category, value);
+const getSelectedValue = ({ entrada, fondo, postre, jugo }, category) => ({
+    'entrada': entrada,
+    'fondo-base': fondo.base,
+    'fondo-proteina': fondo.proteina,
+    'fondo-especial': fondo.especialId,
+    'fondo-vegetariano': fondo.vegetariano,
+    'postre': postre,
+    'jugo': jugo
+}[category]);
 
-    // Búsqueda acotada al contenedor de la misma categoría
-    const siblingButtons = container.querySelectorAll(`.menu-option[data-category="${category}"]`);
-    siblingButtons.forEach(btn => {
+const TAB_BASE = 'fondo-tab px-5 py-2.5 rounded-xl font-medium transition-all';
+const TAB_ACTIVE = `${TAB_BASE} bg-wood text-dark shadow-lg shadow-wood/20 active`;
+const TAB_INACTIVE = `${TAB_BASE} bg-white/5 text-gray-400 hover:text-white hover:bg-white/10 border border-transparent`;
+
+/**
+ * Pinta en pantalla el menú activo. El estado manda: los clics solo lo modifican.
+ */
+const renderSelection = (container) => {
+    const { activeMenu, activeIndex } = orderStore;
+
+    container.querySelectorAll('.menu-option').forEach(btn => {
+        const isSelected = btn.dataset.value === getSelectedValue(activeMenu, btn.dataset.category);
+        btn.setAttribute('aria-pressed', isSelected);
+        btn.classList.toggle('border-transparent', isSelected);
         const ring = btn.querySelector('.option-selected-ring');
-        ring?.classList.remove('opacity-100', 'scale-100');
-        ring?.classList.add('opacity-0', 'scale-95');
-        btn.classList.remove('border-transparent');
+        ring.classList.toggle('opacity-100', isSelected);
+        ring.classList.toggle('scale-100', isSelected);
+        ring.classList.toggle('opacity-0', !isSelected);
+        ring.classList.toggle('scale-95', !isSelected);
     });
 
-    const activeRing = button.querySelector('.option-selected-ring');
-    activeRing?.classList.remove('opacity-0', 'scale-95');
-    activeRing?.classList.add('opacity-100', 'scale-100');
-    button.classList.add('border-transparent');
+    const { tipo } = activeMenu.fondo;
+    container.querySelectorAll('.fondo-tab').forEach(btn => {
+        const isCurrent = btn.dataset.tab === tipo;
+        btn.setAttribute('aria-selected', isCurrent);
+        btn.className = isCurrent ? TAB_ACTIVE : TAB_INACTIVE;
+    });
+    container.querySelectorAll('.tab-content').forEach(content => {
+        content.classList.toggle('hidden', content.id !== `tab-${tipo}`);
+    });
+
+    container.querySelector('#menu-title').textContent =
+        activeIndex === 0 ? 'Arma tu Menú de Hoy' : `Arma el Menú ${activeIndex + 1}`;
 };
 
-const handleTabSwitch = (tabButton, container) => {
-    const { tab } = tabButton.dataset;
-    orderStore.setFondoTipo(tab);
-
-    container.querySelectorAll('.fondo-tab').forEach(btn => {
-        const isCurrent = btn === tabButton;
-        btn.setAttribute('aria-selected', isCurrent);
-        btn.className = `fondo-tab px-5 py-2.5 rounded-xl font-medium transition-all ${
-            isCurrent  
-                ? 'bg-wood text-dark shadow-lg shadow-wood/20 active'  
-                : 'bg-white/5 text-gray-400 hover:text-white hover:bg-white/10 border border-transparent'
-        }`;
-    });
-
-    container.querySelectorAll('.tab-content').forEach(content => {
-        content.classList.toggle('hidden', content.id !== `tab-${tab}`);
-        content.classList.toggle('block', content.id === `tab-${tab}`);
-    });
+/**
+ * Lleva la vista y el foco al inicio del menú que se está armando
+ */
+export const focusMenuBuilder = () => {
+    document.getElementById('menu-title').focus({ preventScroll: true });
+    document.getElementById('menu-container').scrollIntoView();
 };
 
 // ==========================================
@@ -204,7 +218,7 @@ export function initMenuRender() {
 
     container.innerHTML = `
         <div class="mb-12 text-center">
-            <h2 class="text-3xl md:text-4xl font-serif text-white font-bold mb-4">Arma tu Menú de Hoy</h2>
+            <h2 id="menu-title" tabindex="-1" class="text-3xl md:text-4xl font-serif text-white font-bold mb-4 outline-none"></h2>
             <div class="w-24 h-1 bg-wood mx-auto rounded-full"></div>
         </div>
         <div id="steps-container" class="space-y-8">
@@ -225,14 +239,17 @@ export function initMenuRender() {
     // Delegación centralizada de eventos
     container.addEventListener('click', (e) => {
         const optionBtn = e.target.closest('.menu-option');
-        if (optionBtn) handleOptionSelect(optionBtn, container);
+        if (optionBtn) orderStore.setCategory(optionBtn.dataset.category, optionBtn.dataset.value);
 
         const tabBtn = e.target.closest('.fondo-tab');
-        if (tabBtn) handleTabSwitch(tabBtn, container);
+        if (tabBtn) orderStore.setFondoTipo(tabBtn.dataset.tab);
 
         const detailBtn = e.target.closest('.btn-detalle');
         if (detailBtn) openModal(detailBtn.dataset.id);
     });
+
+    orderStore.addEventListener('order:change', () => renderSelection(container));
+    renderSelection(container);
 }
 
 initMenuRender();

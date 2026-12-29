@@ -26,13 +26,14 @@ Abrir http://localhost:8123. Con doble clic en `index.html` no funciona: los mó
 | `index.html` | Portada, datos prácticos, configuración de Tailwind (colores y fuentes) y CSP |
 | `js/data.js` | Menú, precio, horario, dirección y WhatsApp. Es lo único que se edita para cambiar datos |
 | `js/info.js` | Escribe en `index.html` precio, horario y dirección (`[data-info]`), el estado abierto/cerrado y el enlace al mapa |
-| `js/utils.js` | `escapeHTML()` y `sanitizeURL()` |
+| `js/utils.js` | `escapeHTML()`, `sanitizeURL()` y `formatPrice()` |
 | `js/schedule.js` | `getOpenStatus()`: abierto o cerrado según la hora de Chile, no la del visitante |
-| `js/state.js` | `orderStore`: el pedido actual, y `isComplete()` |
+| `js/state.js` | `orderStore`: el pedido (lista de menús, uno activo), `canSubmit()` y qué le falta a cada menú |
 | `js/renderMenu.js` | Dibuja el menú, maneja clics, pestañas y el modal de detalle |
-| `js/order.js` | Barra inferior y mensaje de WhatsApp |
+| `js/order.js` | Barra inferior con el total |
+| `js/message.js` | Texto y enlace de WhatsApp, y total del pedido. No toca la página |
 
-Flujo: clic → `orderStore.setCategory()` → evento `order:change` → `order.js` muestra u oculta la barra. Los módulos se comunican solo por `orderStore`; ninguno simula clics ni lee el pedido desde el DOM.
+Flujo: clic → `orderStore.setCategory()` → evento `order:change` → `renderMenu.js` pinta la selección y `order.js` la barra. El estado manda: los clics solo lo modifican. Los módulos se comunican solo por `orderStore`; ninguno simula clics ni lee el pedido desde el DOM.
 
 ## Reglas al programar
 
@@ -46,7 +47,7 @@ Flujo: clic → `orderStore.setCategory()` → evento `order:change` → `order.
 
 - **CSP:** está en un `<meta>` de `index.html` y parte de `default-src 'none'`. Un recurso externo nuevo (mapa, analítica, imagen) queda bloqueado hasta agregar su dominio ahí.
 - **Feriados:** `fechasCerradas` en `data.js` solo cubre 2027. Sin renovarla, el sitio dirá "Abierto" en los feriados de 2028.
-- **Categoría nueva del menú:** hay que tocar `data.js`, `state.js` (`setCategory` e `isComplete`), `renderMenu.js` y el mensaje en `order.js`.
+- **Categoría nueva del menú:** hay que tocar `data.js`, `state.js` (`createMenu`, `isMenuEmpty`, `getMissingSteps` y `setCategory`), `renderMenu.js` y `message.js`.
 - **Archivos nuevos en la raíz quedan públicos en la web.** Los internos van en `.vercelignore`.
 
 ## Versión anterior

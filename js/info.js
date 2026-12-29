@@ -1,5 +1,6 @@
 import { menuData } from './data.js';
 import { getOpenStatus } from './schedule.js';
+import { formatPrice } from './utils.js';
 
 const DAY_NAMES = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
 
@@ -17,9 +18,9 @@ const formatDays = (dias) => {
  * Completa los elementos [data-info] de index.html con los datos de data.js
  */
 const renderInfo = () => {
-    const { precioMenuCompleto, horario, direccion } = menuData.infoBase;
+    const { precioMenu, horario, direccion } = menuData.infoBase;
     const values = {
-        precio: precioMenuCompleto,
+        precio: formatPrice(precioMenu),
         dias: formatDays(horario.dias),
         horas: `${horario.abre} a ${horario.cierra} hrs`,
         lugar: `${direccion.lugar}, ${direccion.comuna}`,

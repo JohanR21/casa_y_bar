@@ -7,7 +7,7 @@ export const menuData = {
     // 1. INFORMACIÓN GENERAL DEL RESTAURANTE
     // ==========================================
     infoBase: {
-        precioMenuCompleto: "$10.990",
+        precioMenu: 10990, // Solo el número: el sitio agrega "$" y el punto
         whatsapp: "+56963045539",
         horario: {
             dias: [1, 2, 3, 4, 5], // 0 = domingo, 1 = lunes … 6 = sábado

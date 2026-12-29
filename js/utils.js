@@ -11,3 +11,5 @@ export const sanitizeURL = (url) => {
     const cleanUrl = String(url).trim();
     return /^(https?:\/\/|\/|\.\/)/i.test(cleanUrl) ? escapeHTML(cleanUrl) : 'about:blank';
 };
+
+export const formatPrice = (amount) => `$${amount.toLocaleString('es-CL')}`;
