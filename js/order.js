@@ -1,6 +1,7 @@
 import { menuData } from './data.js';
 import { orderStore } from './state.js';
 import { getOpenStatus } from './schedule.js';
+import { escapeHTML } from './utils.js';
 
 /**
  * Genera la barra de confirmación fija
@@ -11,9 +12,6 @@ const buildFloatingBar = () => {
     bar.inert = true; // Oculta también para teclado y lectores de pantalla
     bar.className = 'fixed bottom-0 left-0 w-full bg-dark/95 backdrop-blur-md border-t border-wood/30 p-4 transform translate-y-full transition-transform duration-500 z-50 shadow-[0_-15px_40px_-10px_rgba(0,0,0,0.7)] flex justify-center';
     
-    // Escapar el precio que viene de la data
-    const escapeHTML = (str) => String(str).replace(/[&<>"'`/]/g, char => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;', '`': '&#96;', '/': '&#47;'}[char]));
-
     bar.innerHTML = `
         <div class="max-w-7xl w-full px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
             <div class="text-center sm:text-left">

@@ -1,38 +1,23 @@
 import { menuData } from './data.js';
 import { orderStore } from './state.js';
-
-// ==========================================
-// UTILIDADES DE SEGURIDAD
-// ==========================================
-const escapeHTML = (str) => {
-    if (str == null) return '';
-    return String(str).replace(/[&<>"'`/]/g, (char) => ({
-        '&': '&amp;',
-        '<': '&lt;',
-        '>': '&gt;',
-        '"': '&quot;',
-        "'": '&#39;',
-        '`': '&#96;',
-        '/': '&#47;'
-    }[char]));
-};
-
-const sanitizeURL = (url) => {
-    if (!url) return '';
-    const cleanUrl = String(url).trim();
-    return /^(https?:\/\/|\/|\.\/)/i.test(cleanUrl) ? escapeHTML(cleanUrl) : 'about:blank';
-};
+import { escapeHTML, sanitizeURL } from './utils.js';
 
 // ==========================================
 // GENERADORES DE TEMPLATE (HTML)
 // ==========================================
-const buildOptionButton = (category, opt) => `
-    <button type="button"  
-            data-category="${escapeHTML(category)}"  
-            data-value="${escapeHTML(opt)}"  
-            class="menu-option group relative w-full text-left p-4 rounded-xl border border-white/5 bg-white/5 hover:border-wood/40 hover:bg-white/10 transition-all duration-200 focus:outline-none overflow-hidden">
-        <span class="block text-gray-300 group-hover:text-white transition-colors relative z-10">${escapeHTML(opt)}</span>
-        <div class="option-selected-ring absolute inset-0 border-2 border-wood bg-wood/10 rounded-xl opacity-0 scale-95 transition-all duration-300 pointer-events-none"></div>
+const SOLD_OUT_BADGE = '<span class="shrink-0 px-2.5 py-1 rounded-full bg-black/60 text-gray-200 text-xs font-medium">Agotado</span>';
+
+const buildOptionButton = (category, { nombre, disponible }) => `
+    <button type="button"
+            data-category="${escapeHTML(category)}"
+            data-value="${escapeHTML(nombre)}"
+            ${disponible ? '' : 'disabled'}
+            class="menu-option group relative w-full text-left p-4 rounded-xl border border-white/5 bg-white/5 transition-all duration-200 focus:outline-none overflow-hidden ${disponible ? 'hover:border-wood/40 hover:bg-white/10' : 'cursor-not-allowed'}">
+        <span class="flex items-center justify-between gap-3 relative z-10">
+            <span class="${disponible ? 'text-gray-300 group-hover:text-white transition-colors' : 'text-gray-400 line-through'}">${escapeHTML(nombre)}</span>
+            ${disponible ? '' : SOLD_OUT_BADGE}
+        </span>
+        <span class="option-selected-ring absolute inset-0 border-2 border-wood bg-wood/10 rounded-xl opacity-0 scale-95 transition-all duration-300 pointer-events-none"></span>
     </button>
 `;
 
@@ -63,11 +48,12 @@ const buildSection = (stepNumber, title, contentHTML) => `
 const buildFondoSection = () => {
     const especialesHTML = menuData.fondos.especiales.map(esp => `
         <article class="relative bg-dark-lighter border border-white/5 rounded-xl overflow-hidden flex flex-col group h-full">
-            <button type="button" class="menu-option absolute inset-0 z-10 focus:outline-none" data-category="fondo-especial" data-value="${escapeHTML(esp.id)}">
-                <div class="option-selected-ring absolute inset-0 border-2 border-wood rounded-xl opacity-0 scale-95 transition-all duration-300 pointer-events-none"></div>
+            <button type="button" aria-label="Elegir ${escapeHTML(esp.nombre)}" ${esp.disponible ? '' : 'disabled'} class="menu-option absolute inset-0 z-10 focus:outline-none ${esp.disponible ? '' : 'cursor-not-allowed'}" data-category="fondo-especial" data-value="${escapeHTML(esp.id)}">
+                <span class="option-selected-ring absolute inset-0 border-2 border-wood rounded-xl opacity-0 scale-95 transition-all duration-300 pointer-events-none"></span>
             </button>
             <div class="relative h-48 bg-dark overflow-hidden">
                 <div class="absolute inset-0 bg-gradient-to-t from-dark-lighter to-transparent z-10"></div>
+                ${esp.disponible ? '' : `<div class="absolute top-4 right-4 z-20">${SOLD_OUT_BADGE}</div>`}
                 ${buildDishImage(esp, 'opacity-70 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500')}
             </div>
             <div class="p-5 flex-grow flex flex-col justify-between relative z-20 pointer-events-none">

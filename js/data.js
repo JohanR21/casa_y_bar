@@ -36,30 +36,33 @@ export const menuData = {
 
     // ==========================================
     // 2. CATEGORÍAS DEL MENÚ
+    // ¿Se agotó algo? Cambiar "disponible: true" por "disponible: false".
+    // Cada paso necesita al menos una opción disponible para completar el pedido.
     // ==========================================
     
     entradas: [
-        "Sopa del día",
-        "Ensalada mixta"
+        { nombre: "Sopa del día", disponible: true },
+        { nombre: "Ensalada mixta", disponible: true }
     ],
 
     fondos: {
         bases: [
-            "Arroz",
-            "Puré de papas",
-            "Verduras salteadas",
-            "Papas fritas",
-            "Pasta"
+            { nombre: "Arroz", disponible: true },
+            { nombre: "Puré de papas", disponible: true },
+            { nombre: "Verduras salteadas", disponible: true },
+            { nombre: "Papas fritas", disponible: true },
+            { nombre: "Pasta", disponible: true }
         ],
         
         proteinas: [
-            "Pollo al horno finas hierbas",
-            "Lomo de cerdo a la mostaza"
+            { nombre: "Pollo al horno finas hierbas", disponible: true },
+            { nombre: "Lomo de cerdo a la mostaza", disponible: true }
         ],
         
         especiales: [
             {
                 id: "esp-01",
+                disponible: true,
                 nombre: "Pastel de Choclo Casero",
                 descripcion: "Clásico pastel de choclo con pino de vacuno, trozo de pollo, aceituna y huevo duro.",
                 ingredientes: [
@@ -73,6 +76,7 @@ export const menuData = {
             },
             {
                 id: "esp-02",
+                disponible: true,
                 nombre: "Cazuela de Ave",
                 descripcion: "Tradicional cazuela chilena con pollo tierno, zapallo, papa y porotos verdes.",
                 ingredientes: [
@@ -87,17 +91,17 @@ export const menuData = {
         ],
         
         vegetariano: [
-            "Fetuchini al pesto"
+            { nombre: "Fetuchini al pesto", disponible: true }
         ]
     },
 
     postres: [
-        "Flan casero",
-        "Fruta de la estación"
+        { nombre: "Flan casero", disponible: true },
+        { nombre: "Fruta de la estación", disponible: true }
     ],
 
     jugos: [
-        "Jugo natural de frutilla",
-        "Jugo natural de piña"
+        { nombre: "Jugo natural de frutilla", disponible: true },
+        { nombre: "Jugo natural de piña", disponible: true }
     ]
 };
