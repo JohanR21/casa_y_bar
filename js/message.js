@@ -25,17 +25,22 @@ const formatMenu = (menu, index, menus) => `*${menus.length > 1 ? `MENÚ ${index
 - Postre: ${menu.postre}
 - Jugo: ${menu.jugo}`;
 
+/** Deja el texto del cliente en una sola línea, para que no desarme el mensaje */
+const toSingleLine = (text = '') => text.replace(/\s+/g, ' ').trim();
+
 /**
- * Genera el mensaje de WhatsApp con todos los menús del pedido
+ * Genera el mensaje de WhatsApp con los datos del cliente y todos los menús
  */
-export const formatOrderMessage = (menus) => [
+export const formatOrderMessage = (menus, { nombre, comentario }) => [
     '🍽 *¡Hola Casa & Bar!* Quiero hacer el siguiente pedido:',
+    `*Nombre:* ${toSingleLine(nombre)}\n*Entrega:* Retiro en el local`,
     ...menus.map(formatMenu),
+    toSingleLine(comentario) && `*Comentario:* ${toSingleLine(comentario)}`,
     `*Total:* ${formatPrice(getTotal(menus))}${menus.length > 1 ? ` (${menus.length} menús)` : ''}`,
     'Espero los datos para la transferencia. ¡Gracias!'
-].join('\n\n');
+].filter(Boolean).join('\n\n');
 
-export const buildWhatsappUrl = (menus) => {
+export const buildWhatsappUrl = (menus, customer) => {
     const phone = menuData.infoBase.whatsapp.replace(/\D/g, '');
-    return `https://wa.me/${phone}?text=${encodeURIComponent(formatOrderMessage(menus))}`;
+    return `https://wa.me/${phone}?text=${encodeURIComponent(formatOrderMessage(menus, customer))}`;
 };

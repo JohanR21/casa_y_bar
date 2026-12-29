@@ -7,6 +7,8 @@ import { escapeHTML, formatPrice } from './utils.js';
 
 const ACTION_CLASS = 'py-2 text-sm font-medium underline underline-offset-4 transition-colors';
 
+const FIELD_CLASS = 'w-full mt-1.5 p-3 rounded-xl bg-dark border border-white/20 text-base text-white placeholder:text-gray-400 focus:border-wood focus:outline-none focus:ring-1 focus:ring-wood';
+
 const buildMenuLines = (menu) => {
     const missing = getMissingSteps(menu);
     if (missing.length > 0) {
@@ -39,6 +41,7 @@ const buildMenuCard = (menu, index) => {
 };
 
 const buildDialog = () => {
+    const { direccion } = menuData.infoBase;
     const dialog = document.createElement('dialog');
     dialog.id = 'summary-dialog';
     dialog.setAttribute('aria-labelledby', 'summary-title');
@@ -53,6 +56,15 @@ const buildDialog = () => {
             </div>
             <ul id="summary-list" class="space-y-3"></ul>
             <form id="summary-form" class="mt-6">
+                <label class="block text-sm font-medium text-gray-200 mb-4">
+                    Tu nombre
+                    <input name="nombre" type="text" required maxlength="60" pattern=".*\\S.*" title="Escribe tu nombre" autocomplete="name" class="${FIELD_CLASS}">
+                </label>
+                <label class="block text-sm font-medium text-gray-200 mb-4">
+                    Comentario (opcional)
+                    <textarea name="comentario" rows="2" maxlength="200" placeholder="Alergias o algo que debamos saber" class="${FIELD_CLASS} resize-none"></textarea>
+                </label>
+                <p class="text-sm text-gray-300 mb-5"><span class="font-medium text-white">Retiro en el local.</span> ${escapeHTML(direccion.lugar)}, ${escapeHTML(direccion.comuna)}. ${escapeHTML(direccion.calle)}.</p>
                 <p class="flex items-baseline justify-between gap-4 text-lg font-serif font-bold mb-4">Total <span id="summary-total" class="text-2xl text-wood"></span></p>
                 <p id="summary-status" class="text-sm text-wood-light mb-3" hidden></p>
                 <p id="summary-warning" class="text-sm text-amber-300 mb-3" hidden>Completa o quita los menús incompletos para poder enviar.</p>
@@ -118,7 +130,9 @@ dialog.addEventListener('click', (e) => {
 dialog.querySelector('#summary-form').addEventListener('submit', (e) => {
     e.preventDefault();
     if (!orderStore.canSubmit()) return;
-    window.open(buildWhatsappUrl(orderStore.menus), '_blank', 'noopener,noreferrer');
+    // Los datos del cliente van solo en el mensaje: no se guardan en ninguna parte
+    const customer = Object.fromEntries(new FormData(e.target));
+    window.open(buildWhatsappUrl(orderStore.menus, customer), '_blank', 'noopener,noreferrer');
 });
 
 orderStore.addEventListener('order:change', () => {

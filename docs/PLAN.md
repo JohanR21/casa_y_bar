@@ -55,7 +55,7 @@ Cada tarea es un commit. El orden importa: la fase 1 arregla lo que ya ven los c
 |---|---|---|
 | T2.1 ✅ | Campo `disponible` en cada opción, con etiqueta "Agotado" | Un plato agotado se ve, pero no se puede elegir |
 | T2.2 ✅ | Varios menús en un pedido, cada uno distinto, con total | Dos menús diferentes llegan claros en un solo mensaje |
-| T2.3 | Nombre, retiro o despacho y comentario (alergias) | Los datos van solo en el mensaje; no se guardan |
+| T2.3 ✅ | Nombre, retiro o despacho y comentario (alergias) | Los datos van solo en el mensaje; no se guardan |
 | T2.4 ✅ | Resumen editable antes de abrir WhatsApp | Se puede corregir sin empezar de nuevo |
 
 ### Fase 3 · Calidad
@@ -79,9 +79,9 @@ Cada tarea es un commit. El orden importa: la fase 1 arregla lo que ya ven los c
 
 Que el restaurante edite el menú sin tocar código (planilla de Google o panel propio). Conviene decidirlo después de unas semanas de uso real.
 
-## Decisiones pendientes
+## Decisiones tomadas (29-12-2026)
 
-| # | Decisión | Recomendación |
+| # | Decisión | Se eligió |
 |---|---|---|
 | D1 | ¿Un menú repetido N veces o varios distintos por pedido? | **Varios distintos:** calza con compañeros de oficina que piden juntos |
 | D2 | ¿Se ofrece despacho? | **Partir solo con retiro** hasta tener comunas y costos confirmados |
@@ -104,6 +104,6 @@ Que el restaurante edite el menú sin tocar código (planilla de Google o panel 
 |---|---|
 | Revisión y documentación | Lista (29-12-2026) |
 | Fase 1 | Lista (29-12-2026), sin publicar |
-| Fase 2 | Pendiente (depende de D1 y D2) |
-| Fase 3 | Pendiente (T3.1 depende de D4) |
+| Fase 2 | Lista (29-12-2026), sin publicar |
+| Fase 3 | Pendiente |
 | Fase 4 | Pendiente (depende de fotos y datos del restaurante) |

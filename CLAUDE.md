@@ -43,6 +43,7 @@ Flujo: clic → `orderStore.setCategory()` → evento `order:change` → `render
 - Todo dato que entre a un `innerHTML` pasa por `escapeHTML()`, y toda URL por `sanitizeURL()`. En el mensaje de WhatsApp se usa `encodeURIComponent`, no `escapeHTML`.
 - Colores de marca: `dark` (fondos) y `wood` (acento). Títulos en Playfair Display, texto en Inter.
 - Diseñar primero para 375 px: el pedido se hace desde el celular.
+- El nombre y el comentario del cliente van solo en el mensaje de WhatsApp. No se guardan ni se envían a otro servicio.
 
 ## Trampas conocidas
 
