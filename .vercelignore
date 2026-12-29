@@ -1,4 +1,11 @@
-# Archivos internos: no se publican en la web
+# Archivos internos: no se publican en la web.
+# package.json va aquí a propósito: sin él, Vercel sirve los archivos tal cual y no compila nada.
 CLAUDE.md
 docs/
+tests/
+src/
 .claude/
+node_modules/
+package.json
+package-lock.json
+tailwind.config.js

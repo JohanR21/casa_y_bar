@@ -17,13 +17,26 @@ Sitio de una página para un restaurante de menú del día en Cantagallo (Las Co
 python3 -m http.server 8123 --bind 127.0.0.1
 ```
 
-Abrir http://localhost:8123. Con doble clic en `index.html` no funciona: los módulos ES necesitan un servidor. No hay `npm install`, compilación ni tests automáticos.
+Abrir http://localhost:8123. Con doble clic en `index.html` no funciona: los módulos ES necesitan un servidor.
+
+**Si cambias clases de Tailwind** (en `index.html` o `js/`), hay que recompilar y guardar `css/styles.css` en el mismo commit; si no, el estilo nuevo no aparece:
+
+```bash
+npm install
+```
+
+```bash
+npm run css
+```
+
+Cambiar platos, precios u horario en `data.js` no necesita nada de esto.
 
 ## Cómo está armado
 
 | Archivo | Qué hace |
 |---|---|
-| `index.html` | Portada, datos prácticos, configuración de Tailwind (colores y fuentes) y CSP |
+| `index.html` | Portada, datos prácticos y CSP |
+| `tailwind.config.js`, `src/styles.css` | Colores, fuentes y estilos base. Generan `css/styles.css`, que no se edita a mano |
 | `js/data.js` | Menú, precio, horario, dirección y WhatsApp. Es lo único que se edita para cambiar datos |
 | `js/info.js` | Escribe en `index.html` precio, horario y dirección (`[data-info]`), el estado abierto/cerrado y el enlace al mapa |
 | `js/utils.js` | `escapeHTML()`, `sanitizeURL()` y `formatPrice()` |
@@ -47,10 +60,10 @@ Flujo: clic → `orderStore.setCategory()` → evento `order:change` → `render
 
 ## Trampas conocidas
 
-- **CSP:** está en un `<meta>` de `index.html` y parte de `default-src 'none'`. Un recurso externo nuevo (mapa, analítica, imagen) queda bloqueado hasta agregar su dominio ahí.
+- **CSP:** está en un `<meta>` de `index.html` y parte de `default-src 'none'`. Un recurso externo nuevo (mapa, analítica, imagen) queda bloqueado hasta agregar su dominio ahí. Tampoco se permiten `<script>`, `<style>` ni `style=""` dentro del HTML.
 - **Feriados:** `fechasCerradas` en `data.js` solo cubre 2027. Sin renovarla, el sitio dirá "Abierto" en los feriados de 2028.
 - **Categoría nueva del menú:** hay que tocar `data.js`, `state.js` (`createMenu`, `isMenuEmpty`, `getMissingSteps` y `setCategory`), `renderMenu.js` y `message.js`.
-- **Archivos nuevos en la raíz quedan públicos en la web.** Los internos van en `.vercelignore`.
+- **Archivos nuevos en la raíz quedan públicos en la web.** Los internos van en `.vercelignore`. `package.json` está ahí a propósito: si Vercel lo viera, intentaría instalar y compilar.
 
 ## Versión anterior
 

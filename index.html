@@ -6,45 +6,11 @@
     <title>Casa y Bar - Comida Casera Premium</title>
     
     <!-- Política de Seguridad de Contenido (CSP) Estricta -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https://images.unsplash.com data:; connect-src 'self'; base-uri 'self'; form-action 'self' https://api.whatsapp.com; object-src 'none';">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'self'; form-action 'self'">
     
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-    
-    <!-- Tailwind CSS (CDN) -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        dark: {
-                            DEFAULT: '#111518',
-                            surface: '#1A2026',
-                            lighter: '#252D35'
-                        },
-                        wood: {
-                            DEFAULT: '#C19B6C',
-                            dark: '#A68255',
-                            light: '#DBC19D'
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        serif: ['Playfair Display', 'serif'],
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        body {
-            background-color: #111518;
-            color: #F3F4F6;
-        }
-    </style>
+    <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/playfair.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/styles.css">
 </head>
 <body class="antialiased flex flex-col min-h-screen">
 
@@ -86,7 +52,7 @@
     <section class="relative pt-20 flex-grow flex items-center min-h-[90vh]">
         <!-- Background Image with Overlay -->
         <div class="absolute inset-0 z-0">
-            <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?q=80&w=2070&auto=format&fit=crop" alt="Comida de alta calidad" class="w-full h-full object-cover" />
+            <img src="images/portada-1400.webp" srcset="images/portada-800.webp 800w, images/portada-1400.webp 1400w, images/portada-2000.webp 2000w" sizes="100vw" width="2000" height="1333" fetchpriority="high" alt="" class="w-full h-full object-cover">
             <div class="absolute inset-0 bg-gradient-to-r from-dark via-dark/90 to-dark/60"></div>
         </div>
 

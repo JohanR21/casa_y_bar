@@ -1,0 +1,12 @@
+{
+  "name": "casa-y-bar",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "css": "tailwindcss -i src/styles.css -o css/styles.css --minify",
+    "css:watch": "tailwindcss -i src/styles.css -o css/styles.css --watch"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  }
+}
