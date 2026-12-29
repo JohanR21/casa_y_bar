@@ -56,7 +56,7 @@ Cada tarea es un commit. El orden importa: la fase 1 arregla lo que ya ven los c
 | T2.1 ✅ | Campo `disponible` en cada opción, con etiqueta "Agotado" | Un plato agotado se ve, pero no se puede elegir |
 | T2.2 ✅ | Varios menús en un pedido, cada uno distinto, con total | Dos menús diferentes llegan claros en un solo mensaje |
 | T2.3 | Nombre, retiro o despacho y comentario (alergias) | Los datos van solo en el mensaje; no se guardan |
-| T2.4 | Resumen editable antes de abrir WhatsApp | Se puede corregir sin empezar de nuevo |
+| T2.4 ✅ | Resumen editable antes de abrir WhatsApp | Se puede corregir sin empezar de nuevo |
 
 ### Fase 3 · Calidad
 

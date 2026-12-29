@@ -1,8 +1,9 @@
 import { menuData } from './data.js';
 import { orderStore, isMenuComplete } from './state.js';
 import { getOpenStatus } from './schedule.js';
-import { buildWhatsappUrl, getTotal } from './message.js';
+import { getTotal } from './message.js';
 import { focusMenuBuilder } from './renderMenu.js';
+import { openSummary } from './summary.js';
 import { formatPrice } from './utils.js';
 
 /**
@@ -21,7 +22,7 @@ const buildFloatingBar = () => {
             </div>
             <div class="flex w-full sm:w-auto gap-3">
                 <button id="btn-add-menu" type="button" class="flex-1 sm:flex-none px-5 py-3.5 rounded-xl font-medium text-wood border border-wood/40 hover:border-wood hover:text-wood-light transition-colors">Agregar otro</button>
-                <button id="btn-whatsapp" type="button" class="flex-1 sm:flex-none px-5 py-3.5 rounded-xl font-medium text-dark bg-[#25D366] hover:bg-[#20bd5a] transition-colors">Pedir</button>
+                <button id="btn-review" type="button" class="flex-1 sm:flex-none px-5 py-3.5 rounded-xl font-medium text-dark bg-wood hover:bg-wood-light transition-colors">Revisar pedido</button>
             </div>
         </div>
     `;
@@ -35,7 +36,6 @@ const buildFloatingBar = () => {
 export const initOrderModule = () => {
     const bar = buildFloatingBar();
     const btnAddMenu = bar.querySelector('#btn-add-menu');
-    const btnWhatsapp = bar.querySelector('#btn-whatsapp');
 
     const renderBar = () => {
         const { completeMenus, activeMenu } = orderStore;
@@ -45,7 +45,6 @@ export const initOrderModule = () => {
         bar.querySelector('#checkout-count').textContent = count === 1 ? '1 menú listo' : `${count} menús listos`;
         bar.querySelector('#checkout-total').textContent = formatPrice(getTotal(completeMenus));
         btnAddMenu.hidden = !isMenuComplete(activeMenu);
-        btnWhatsapp.disabled = !orderStore.canSubmit();
 
         // Avisa si el pedido se está armando con el local cerrado
         const { isOpen, text } = getOpenStatus(menuData.infoBase.horario);
@@ -71,10 +70,7 @@ export const initOrderModule = () => {
         focusMenuBuilder();
     });
 
-    btnWhatsapp.addEventListener('click', () => {
-        if (!orderStore.canSubmit()) return;
-        window.open(buildWhatsappUrl(orderStore.menus), '_blank', 'noopener,noreferrer');
-    });
+    bar.querySelector('#btn-review').addEventListener('click', openSummary);
 };
 
 initOrderModule();

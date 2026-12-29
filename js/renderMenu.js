@@ -127,7 +127,7 @@ const TAB_INACTIVE = `${TAB_BASE} bg-white/5 text-gray-400 hover:text-white hove
  * Pinta en pantalla el menú activo. El estado manda: los clics solo lo modifican.
  */
 const renderSelection = (container) => {
-    const { activeMenu, activeIndex } = orderStore;
+    const { activeMenu, activeIndex, menus } = orderStore;
 
     container.querySelectorAll('.menu-option').forEach(btn => {
         const isSelected = btn.dataset.value === getSelectedValue(activeMenu, btn.dataset.category);
@@ -151,7 +151,7 @@ const renderSelection = (container) => {
     });
 
     container.querySelector('#menu-title').textContent =
-        activeIndex === 0 ? 'Arma tu Menú de Hoy' : `Arma el Menú ${activeIndex + 1}`;
+        activeIndex === 0 && menus.length < 2 ? 'Arma tu Menú de Hoy' : `Arma el Menú ${activeIndex + 1}`;
 };
 
 /**

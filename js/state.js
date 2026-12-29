@@ -104,6 +104,22 @@ class OrderStore extends EventTarget {
         this.#activate(createMenu());
     }
 
+    /** `index` es la posición en `menus` */
+    editMenu(index) {
+        this.#activate(this.#findMenu(index));
+    }
+
+    removeMenu(index) {
+        const removed = this.#findMenu(index);
+        const active = this.#menus[this.#activeIndex];
+        this.#menus = this.#menus.filter(menu => menu !== removed);
+        this.#activate(active === removed ? (this.#menus.at(-1) ?? createMenu()) : active);
+    }
+
+    #findMenu(index) {
+        return this.#menus.filter(menu => !isMenuEmpty(menu))[index];
+    }
+
     #activate(menu) {
         // Los menús vacíos no se guardan: solo puede haber uno, y es el activo
         this.#menus = this.#menus.filter(item => item === menu || !isMenuEmpty(item));

@@ -31,6 +31,7 @@ Abrir http://localhost:8123. Con doble clic en `index.html` no funciona: los mó
 | `js/state.js` | `orderStore`: el pedido (lista de menús, uno activo), `canSubmit()` y qué le falta a cada menú |
 | `js/renderMenu.js` | Dibuja el menú, maneja clics, pestañas y el modal de detalle |
 | `js/order.js` | Barra inferior con el total |
+| `js/summary.js` | Ventana para revisar, editar o quitar menús y enviar el pedido |
 | `js/message.js` | Texto y enlace de WhatsApp, y total del pedido. No toca la página |
 
 Flujo: clic → `orderStore.setCategory()` → evento `order:change` → `renderMenu.js` pinta la selección y `order.js` la barra. El estado manda: los clics solo lo modifican. Los módulos se comunican solo por `orderStore`; ninguno simula clics ni lee el pedido desde el DOM.
