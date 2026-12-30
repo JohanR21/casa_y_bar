@@ -97,7 +97,15 @@ Que el restaurante edite el menú sin tocar código (planilla de Google o panel 
 - ⟨verificar⟩ Despacho a Las Condes, Lo Barnechea y Vitacura, como proponía la primera versión, y su costo.
 - ⟨verificar⟩ Si están en Uber Eats, el enlace real del local.
 - Alojamiento: revisar las condiciones del plan de Vercel antes de usar el sitio como comercial.
-- Fotos propias: portada, pastel de choclo y cazuela.
+- Fotos propias: portada, pastel de choclo y cazuela. Mientras tanto hay fotos referenciales, y el pie de página lo dice.
+
+## Origen de las fotos
+
+| Archivo | Origen | Licencia |
+|---|---|---|
+| `portada-*.webp`, `compartir.jpg` | Unsplash | Licencia de Unsplash |
+| `pastel-de-choclo.webp` | [Wikimedia Commons, Marieloreto](https://commons.wikimedia.org/wiki/File:Pastel_de_choclo_-_Flickr_-_Marieloreto.jpg) | CC0 |
+| `cazuela-de-ave.webp` | [Wikimedia Commons, Marieloreto](https://commons.wikimedia.org/wiki/File:Cazuela_de_ave_-_Flickr_-_Marieloreto.jpg) | CC0 |
 
 ## Estado
 

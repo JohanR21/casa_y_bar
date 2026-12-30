@@ -41,7 +41,7 @@ precioMenu: 10990,
 "2027-02-15", // Vacaciones
 ```
 
-**Agregar la foto de una especialidad.** Sube la imagen a la carpeta `images` y escribe su ruta. Sin foto se muestra un ícono.
+**Cambiar la foto de una especialidad.** Sube la imagen a la carpeta `images` y escribe su ruta. Las fotos actuales son referenciales. Si dejas `""`, se muestra un ícono.
 
 ```js
 imagenUrl: "/images/cazuela.jpg"

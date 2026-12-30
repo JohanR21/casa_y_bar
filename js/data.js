@@ -72,7 +72,7 @@ export const menuData = {
                     "Huevo",
                     "Aceitunas"
                 ],
-                imagenUrl: "" // Sin foto aún: se muestra un ícono
+                imagenUrl: "/images/pastel-de-choclo.webp" // Foto referencial. Con "" se muestra un ícono
             },
             {
                 id: "esp-02",
@@ -86,7 +86,7 @@ export const menuData = {
                     "Choclo",
                     "Porotos verdes"
                 ],
-                imagenUrl: ""
+                imagenUrl: "/images/cazuela-de-ave.webp" // Foto referencial
             }
         ],
         
