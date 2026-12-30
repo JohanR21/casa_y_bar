@@ -1,4 +1,4 @@
-# Casa y Bar · guía del proyecto
+# Casa & Bar · guía del proyecto
 
 Sitio de una página para un restaurante de menú del día en Cantagallo (Las Condes). El cliente arma su menú y envía el pedido por WhatsApp. No hay backend, base de datos ni pago en línea: se paga por transferencia, coordinada en el chat.
 

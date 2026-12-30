@@ -47,7 +47,7 @@ const renderStructuredData = () => {
     script.textContent = JSON.stringify({
         '@context': 'https://schema.org',
         '@type': 'Restaurant',
-        name: 'Casa y Bar',
+        name: 'Casa & Bar',
         url: href,
         image: `${href}images/compartir.jpg`,
         telephone: whatsapp,

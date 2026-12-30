@@ -32,7 +32,7 @@ const toSingleLine = (text = '') => text.replace(/\s+/g, ' ').trim();
  * Genera el mensaje de WhatsApp con los datos del cliente y todos los menús
  */
 export const formatOrderMessage = (menus, { nombre, comentario }) => [
-    '🍽 *¡Hola Casa y Bar!* Quiero hacer el siguiente pedido:',
+    '🍽 *¡Hola Casa & Bar!* Quiero hacer el siguiente pedido:',
     `*Nombre:* ${toSingleLine(nombre)}\n*Entrega:* Retiro en el local`,
     ...menus.map(formatMenu),
     toSingleLine(comentario) && `*Comentario:* ${toSingleLine(comentario)}`,

@@ -10,7 +10,7 @@ const especial = { ...armado, fondo: { tipo: 'especial', especialId: menuData.fo
 const customer = { nombre: 'Persona de Prueba', comentario: '' };
 
 test('un menú: mensaje completo', () => {
-    assert.equal(formatOrderMessage([armado], customer), `🍽 *¡Hola Casa y Bar!* Quiero hacer el siguiente pedido:
+    assert.equal(formatOrderMessage([armado], customer), `🍽 *¡Hola Casa & Bar!* Quiero hacer el siguiente pedido:
 
 *Nombre:* Persona de Prueba
 *Entrega:* Retiro en el local

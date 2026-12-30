@@ -1,4 +1,4 @@
-# Plan para terminar Casa y Bar
+# Plan para terminar Casa & Bar
 
 Revisión del 29-12-2026 sobre el commit `88fa2b5`, que es el mismo que está en producción.
 
@@ -90,10 +90,10 @@ Que el restaurante edite el menú sin tocar código (planilla de Google o panel 
 
 ## Por confirmar con el restaurante
 
-- ⟨verificar⟩ Precio $10.990 y horario de 12:30 a 16:00. Confirmado: no abren feriados ni fines de semana.
+- Confirmado por J. Rave: precio $10.990, horario de 11:00 a 17:30, sin feriados ni fines de semana.
 - ⟨verificar⟩ Número de WhatsApp. Confirmado: la comuna es Las Condes.
 - ⟨verificar⟩ Platos vigentes. Las dos versiones traen menús distintos.
-- ⟨verificar⟩ Nombre oficial: los textos usan "Casa y Bar" y el logo "Casa & Bar".
+- Confirmado por J. Rave: el nombre es "Casa & Bar".
 - ⟨verificar⟩ Despacho a Las Condes, Lo Barnechea y Vitacura, como proponía la primera versión, y su costo.
 - ⟨verificar⟩ Si están en Uber Eats, el enlace real del local.
 - Alojamiento: revisar las condiciones del plan de Vercel antes de usar el sitio como comercial.
@@ -112,7 +112,7 @@ Que el restaurante edite el menú sin tocar código (planilla de Google o panel 
 | Fase | Estado |
 |---|---|
 | Revisión y documentación | Lista (29-12-2026) |
-| Fase 1 | Lista (29-12-2026), sin publicar |
-| Fase 2 | Lista (29-12-2026), sin publicar |
-| Fase 3 | Lista (29-12-2026), sin publicar |
-| Fase 4 | Guía lista. Faltan fotos reales, dominio y los datos por confirmar |
+| Fase 1 | Lista (29-12-2026), publicada |
+| Fase 2 | Lista (29-12-2026), publicada |
+| Fase 3 | Lista (29-12-2026), publicada |
+| Fase 4 | Guía lista y fotos referenciales puestas. Faltan fotos propias, dominio y los datos por confirmar |

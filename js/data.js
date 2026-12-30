@@ -1,5 +1,5 @@
 /**
- * Archivo de configuración de datos para "Casa y Bar".
+ * Archivo de configuración de datos para "Casa & Bar".
  */
 
 export const menuData = {
@@ -11,8 +11,8 @@ export const menuData = {
         whatsapp: "+56963045539",
         horario: {
             dias: [1, 2, 3, 4, 5], // 0 = domingo, 1 = lunes … 6 = sábado
-            abre: "12:30", // Siempre HH:MM en 24 horas, con cero inicial (09:00)
-            cierra: "16:00",
+            abre: "11:00", // Siempre HH:MM en 24 horas, con cero inicial (09:00)
+            cierra: "17:30",
             // Feriados nacionales que caen de lunes a viernes. Renovar la lista cada año.
             fechasCerradas: [
                 "2027-01-01", // Año Nuevo
