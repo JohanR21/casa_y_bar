@@ -69,6 +69,7 @@ Flujo: clic → `orderStore.setCategory()` → evento `order:change` → `render
 ## Trampas conocidas
 
 - **CSP:** está en un `<meta>` de `index.html` y parte de `default-src 'none'`. Un recurso externo nuevo (mapa, analítica, imagen) queda bloqueado hasta agregar su dominio ahí. Tampoco se permiten `<script>`, `<style>` ni `style=""` dentro del HTML.
+- **Cabeceras de seguridad:** están en `vercel.json` (impiden que otra página muestre el sitio dentro de un marco, entre otras). Si el sitio se muda a Cloudflare Pages, hay que copiarlas a un archivo `_headers`, porque allá `vercel.json` no se lee.
 - **Feriados:** `fechasCerradas` en `data.js` solo cubre 2027. Sin renovarla, el sitio dirá "Abierto" en los feriados de 2028.
 - **Categoría nueva del menú:** hay que tocar `data.js`, `state.js` (`createMenu`, `isMenuEmpty`, `getMissingSteps` y `setCategory`), `renderMenu.js` y `message.js`.
 - **Archivos nuevos en la raíz quedan públicos en la web.** Los internos van en `.vercelignore`. `package.json` está ahí a propósito: si Vercel lo viera, intentaría instalar y compilar.
