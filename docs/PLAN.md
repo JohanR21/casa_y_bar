@@ -1,6 +1,6 @@
 # Plan para terminar Casa & Bar
 
-Revisión del 29-12-2026 sobre el commit `88fa2b5`, que es el mismo que está en producción.
+Revisión del 29-12-2026 sobre el commit `88fa2b5`. Los hallazgos de abajo describen esa versión y ya están corregidos. El estado actual está al final y en [SIGUIENTE-SESION.md](SIGUIENTE-SESION.md).
 
 ## Resumen
 
@@ -91,7 +91,7 @@ Que el restaurante edite el menú sin tocar código (planilla de Google o panel 
 ## Por confirmar con el restaurante
 
 - Confirmado por J. Rave: precio $10.990, horario de 11:00 a 17:30, sin feriados ni fines de semana.
-- ⟨verificar⟩ Número de WhatsApp. Confirmado: la comuna es Las Condes.
+- Confirmado por J. Rave: el número de WhatsApp y la comuna, Las Condes.
 - ⟨verificar⟩ Platos vigentes. Las dos versiones traen menús distintos.
 - Confirmado por J. Rave: el nombre es "Casa & Bar".
 - ⟨verificar⟩ Despacho a Las Condes, Lo Barnechea y Vitacura, como proponía la primera versión, y su costo.
@@ -115,5 +115,6 @@ Que el restaurante edite el menú sin tocar código (planilla de Google o panel 
 | Fase 1 | Lista (29-12-2026), publicada |
 | Fase 2 | Lista (29-12-2026), publicada |
 | Fase 3 | Lista (29-12-2026), publicada |
-| Rediseño (paila, colores cálidos y bandeja) | Listo (29-12-2026), sin publicar |
+| Rediseño (paila, colores cálidos y bandeja) | Listo (29-12-2026), publicado |
+| Auditoría de seguridad: cabeceras y filtro de direcciones | Lista (29-12-2026), publicada |
 | Fase 4 | Guía lista y fotos referenciales puestas. Faltan fotos propias, dominio y los datos por confirmar |

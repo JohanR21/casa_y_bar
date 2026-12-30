@@ -41,7 +41,7 @@ precioMenu: 10990,
 "2027-02-15", // Vacaciones
 ```
 
-**Cambiar la foto de una especialidad.** Sube la imagen a la carpeta `images` y escribe su ruta. Las fotos actuales son referenciales. Si dejas `""`, se muestra un ícono.
+**Cambiar la foto de una especialidad.** Sube la imagen a la carpeta `images` y escribe su ruta. Las fotos actuales son referenciales. Si dejas `""`, se muestra un ícono. Para reemplazar una foto usa un nombre nuevo, como `cazuela-2.jpg`: con el mismo nombre, algunos clientes verían la anterior por un día.
 
 ```js
 imagenUrl: "/images/cazuela.jpg"

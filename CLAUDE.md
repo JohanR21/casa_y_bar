@@ -3,7 +3,9 @@
 Sitio de una página para un restaurante de menú del día en Cantagallo (Las Condes). El cliente arma su menú y envía el pedido por WhatsApp. No hay backend, base de datos ni pago en línea: se paga por transferencia, coordinada en el chat.
 
 - **Producción:** https://casa-y-bar.vercel.app
-- **Plan de trabajo y estado:** [docs/PLAN.md](docs/PLAN.md). Léelo antes de empezar una tarea y actualiza su estado al cerrarla.
+- **Para retomar el trabajo:** [docs/SIGUIENTE-SESION.md](docs/SIGUIENTE-SESION.md). Dice en qué quedó todo y qué sigue. Actualízalo al terminar una sesión.
+- **Plan de trabajo y decisiones:** [docs/PLAN.md](docs/PLAN.md). Léelo antes de empezar una tarea y actualiza su estado al cerrarla.
+- **Cambiar el menú del día:** [docs/GUIA-MENU.md](docs/GUIA-MENU.md), para quien no programa.
 
 ## Antes de tocar nada
 
@@ -31,7 +33,7 @@ npm run css
 
 Cambiar platos, precios u horario en `data.js` no necesita nada de esto.
 
-**Pruebas** (horario, pedido, mensaje y formato de `data.js`), sin instalar nada:
+**Pruebas** (horario, pedido, mensaje, escape y formato de `data.js`), sin instalar nada:
 
 ```bash
 node --test
@@ -42,6 +44,8 @@ node --test
 | Archivo | Qué hace |
 |---|---|
 | `index.html` | Portada, datos prácticos y CSP |
+| `404.html` | Página para direcciones que no existen. Usa rutas que parten con `/` |
+| `vercel.json` | Cabeceras de seguridad y tiempo de caché |
 | `tailwind.config.js`, `src/styles.css` | Colores, fuentes y estilos base. Generan `css/styles.css`, que no se edita a mano |
 | `js/data.js` | Menú, precio, horario, dirección y WhatsApp. Es lo único que se edita para cambiar datos |
 | `js/info.js` | Escribe en `index.html` precio, horario y dirección (`[data-info]`), el estado abierto/cerrado y el enlace al mapa |
@@ -70,6 +74,7 @@ Flujo: clic → `orderStore.setCategory()` → evento `order:change` → `render
 
 - **CSP:** está en un `<meta>` de `index.html` y parte de `default-src 'none'`. Un recurso externo nuevo (mapa, analítica, imagen) queda bloqueado hasta agregar su dominio ahí. Tampoco se permiten `<script>`, `<style>` ni `style=""` dentro del HTML.
 - **Cabeceras de seguridad:** están en `vercel.json` (impiden que otra página muestre el sitio dentro de un marco, entre otras). Si el sitio se muda a Cloudflare Pages, hay que copiarlas a un archivo `_headers`, porque allá `vercel.json` no se lee.
+- **Caché:** los navegadores guardan las fuentes un año y las imágenes un día. Si cambias una, usa un nombre de archivo nuevo; si no, algunos clientes seguirán viendo la anterior.
 - **Feriados:** `fechasCerradas` en `data.js` solo cubre 2027. Sin renovarla, el sitio dirá "Abierto" en los feriados de 2028.
 - **Categoría nueva del menú:** hay que tocar `data.js`, `state.js` (`createMenu`, `isMenuEmpty`, `getMissingSteps` y `setCategory`), `renderMenu.js` y `message.js`.
 - **Archivos nuevos en la raíz quedan públicos en la web.** Los internos van en `.vercelignore`. `package.json` está ahí a propósito: si Vercel lo viera, intentaría instalar y compilar.
@@ -85,4 +90,6 @@ Flujo: clic → `orderStore.setCategory()` → evento `order:change` → `render
 2. Pedido completo a 375 px con cada tipo de fondo (armado, especialidad, vegetariano), revisando el texto que llega a WhatsApp. No enviar el mensaje: es el número real del restaurante.
 3. El mismo recorrido solo con teclado.
 4. Consola sin errores ni recursos en 404.
-5. Vista de escritorio a 1280 px.
+5. Vista de escritorio a 1280 px, y revisar 320 y 1920 px si cambió la portada.
+
+El panel del navegador no avanza las animaciones cuando está tapado: la paila se ve corrida a la derecha. No es una falla. Para confirmarlo, usa Chrome sin ventana (`google-chrome-stable --headless=new`).
