@@ -6,7 +6,7 @@
     <title>Casa &amp; Bar · Menú del día en Cantagallo, Las Condes</title>
     <meta name="description" content="Arma tu menú del día con entrada, fondo, postre y jugo. Pídelo por WhatsApp y retíralo en Cantagallo, Las Condes.">
     <link rel="canonical" href="https://casa-y-bar.vercel.app/">
-    <meta name="theme-color" content="#111518">
+    <meta name="theme-color" content="#F9B82B">
     <link rel="icon" type="image/png" sizes="48x48" href="images/icono-48.png">
     <link rel="apple-touch-icon" href="images/icono-180.png">
 
@@ -26,163 +26,81 @@
     <!-- Política de Seguridad de Contenido (CSP) Estricta -->
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'self'; form-action 'self'">
     
-    <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="fonts/playfair.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/sansita.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/karla.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="css/styles.css">
 </head>
-<body class="antialiased flex flex-col min-h-screen">
+<body class="flex min-h-screen flex-col antialiased">
 
-    <!-- Header / Navbar Minimalista -->
-    <header class="fixed w-full top-0 z-50 bg-dark/90 backdrop-blur-md border-b border-white/5 transition-all duration-300">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-            
-            <!-- Logo / Nombre -->
-            <a href="#" class="flex items-center gap-2 group">
-                <div class="w-8 h-8 rounded-full bg-wood flex items-center justify-center text-dark font-serif font-bold text-lg group-hover:bg-wood-light transition-colors">
-                    CB
-                </div>
-                <span class="font-serif text-2xl font-semibold tracking-wide text-white">Casa <span class="text-wood font-normal italic">&</span> Bar</span>
-            </a>
+    <a href="#menu-container" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-[60] focus:rounded-full focus:bg-greda focus:px-5 focus:py-2 focus:font-bold focus:text-white">Ir al menú</a>
 
-            <!-- Info & Actions -->
-            <div class="flex items-center gap-6">
-                <!-- Horario (Hidden on mobile) -->
-                <div class="hidden md:flex items-center gap-2 text-sm text-gray-300">
-                    <svg aria-hidden="true" class="w-4 h-4 text-wood" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                    </svg>
-                    <span data-info="horas"></span>
-                </div>
-                
-                <!-- Botón Ubicación -->
-                <a href="#ubicacion" aria-label="Ver ubicación" class="inline-flex items-center gap-2 text-sm font-medium text-wood hover:text-wood-light transition-colors px-4 py-2 rounded-full border border-wood/30 hover:border-wood/80 bg-wood/5">
-                    <svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                    </svg>
-                    <span class="hidden sm:inline">Ver Ubicación</span>
-                </a>
-            </div>
+    <!-- Encabezado -->
+    <header class="sticky top-0 z-50 bg-choclo">
+        <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 lg:h-20 lg:px-8">
+            <a href="#" class="font-display text-[1.75rem] font-extrabold leading-none lg:text-4xl">Casa &amp; Bar</a>
+            <nav aria-label="Principal" class="flex items-center gap-7 text-base font-bold lg:text-lg">
+                <a href="#menu-container" class="hidden py-2 decoration-2 underline-offset-8 hover:underline sm:block">Menú</a>
+                <a href="#ubicacion" class="py-2 decoration-2 underline-offset-8 hover:underline">Dónde estamos</a>
+            </nav>
         </div>
     </header>
 
     <main class="flex-grow">
 
-    <!-- Hero Section -->
-    <section class="relative pt-20 flex-grow flex items-center min-h-[90vh]">
-        <!-- Background Image with Overlay -->
-        <div class="absolute inset-0 z-0">
-            <img src="images/portada-1400.webp" srcset="images/portada-800.webp 800w, images/portada-1400.webp 1400w, images/portada-2000.webp 2000w" sizes="100vw" width="2000" height="1333" fetchpriority="high" alt="" class="w-full h-full object-cover">
-            <div class="absolute inset-0 bg-gradient-to-r from-dark via-dark/90 to-dark/60"></div>
+    <!-- Portada -->
+    <section class="relative overflow-hidden bg-choclo">
+        <div class="mx-auto max-w-7xl px-5 pt-5 lg:flex lg:min-h-[min(44rem,calc(100dvh-5rem))] lg:items-center lg:px-8 lg:pb-20 lg:pt-6">
+            <div class="relative z-10 max-w-[38rem] lg:max-w-[36rem]">
+                <p class="flex items-center gap-2.5 text-base font-bold lg:text-lg">
+                    <span id="status-dot" class="h-3 w-3 shrink-0 rounded-full"></span>
+                    <span id="status-text"></span>
+                </p>
+                <h1 class="mt-4 text-[clamp(2.5rem,13.8vw,5rem)] leading-[.92] lg:mt-6 lg:text-[clamp(4rem,6.9vw,6rem)]">Hoy almuerzas como en casa</h1>
+                <p class="mt-5 max-w-[30rem] text-lg font-medium leading-snug lg:mt-7 lg:text-2xl lg:leading-snug">Elige entrada, fondo, postre y jugo. Pídelo por WhatsApp y retíralo en Cantagallo.</p>
+                <a href="#menu-container" class="btn on-dark mt-6 w-full bg-aji text-white hover:bg-aji-dark sm:w-auto sm:px-10 lg:mt-9 lg:min-h-[4rem] lg:text-xl">Armar mi menú</a>
+            </div>
         </div>
 
-        <div class="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-            <div class="max-w-2xl">
-                <!-- Highlight Badge -->
-                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 backdrop-blur-sm mb-6">
-                    <span id="status-dot" class="w-2 h-2 rounded-full shrink-0"></span>
-                    <span id="status-text" class="text-sm text-gray-200 tracking-wide font-medium"></span>
-                </div>
-                
-                <!-- Título -->
-                <h1 class="text-5xl md:text-6xl lg:text-7xl font-serif text-white font-bold leading-tight mb-6">
-                    Comida casera <br/>
-                    <span class="text-wood italic font-light">premium.</span>
-                </h1>
-                
-                <!-- Destacado Menú -->
-                <div class="mb-10 p-6 rounded-2xl bg-dark-surface/80 border border-wood/20 backdrop-blur-sm shadow-xl shadow-black/50">
-                    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-4">
-                        <h2 class="text-2xl md:text-3xl font-serif text-white">Menú Completo</h2>
-                        <span class="text-3xl md:text-4xl font-semibold text-wood" data-info="precio"></span>
-                    </div>
-                    <div class="flex flex-wrap gap-3 text-sm md:text-base text-gray-300">
-                        <span class="flex items-center gap-1.5"><svg aria-hidden="true" class="w-4 h-4 text-wood" fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"></path></svg> Entrada</span>
-                        <span class="text-wood/50">•</span>
-                        <span class="flex items-center gap-1.5"><svg aria-hidden="true" class="w-4 h-4 text-wood" fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"></path></svg> Fondo</span>
-                        <span class="text-wood/50">•</span>
-                        <span class="flex items-center gap-1.5"><svg aria-hidden="true" class="w-4 h-4 text-wood" fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"></path></svg> Postre</span>
-                        <span class="text-wood/50">•</span>
-                        <span class="flex items-center gap-1.5"><svg aria-hidden="true" class="w-4 h-4 text-wood" fill="currentColor" viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"></path></svg> Jugo</span>
-                    </div>
-                </div>
-
-                <!-- CTA -->
-                <a href="#menu-container" class="inline-flex items-center justify-center w-full sm:w-auto px-8 py-4 text-lg font-medium text-dark bg-wood hover:bg-wood-light rounded-xl transition-all duration-300 transform hover:-translate-y-1 shadow-lg shadow-wood/20 group">
-                    Armar mi menú de hoy
-                    <svg aria-hidden="true" class="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
-                    </svg>
-                </a>
-            </div>
+        <!-- La paila asoma por el borde: en celular desde abajo, en escritorio desde la derecha -->
+        <div class="relative mx-auto -mb-[42%] mt-8 w-[108%] max-w-[34rem] -translate-x-[3.5%] sm:translate-x-0 lg:absolute lg:-right-[7rem] lg:top-6 lg:m-0 lg:w-[min(58vw,50rem)] lg:max-w-none xl:right-[max(-5rem,calc(50vw-49.5rem))]">
+            <img src="images/paila-700.webp" srcset="images/paila-700.webp 700w, images/paila-1200.webp 1200w" sizes="(min-width: 1024px) 58vw, 108vw" width="1200" height="1200" fetchpriority="high" alt="Pastel de choclo dorado en paila de greda, visto desde arriba" class="paila-llega block h-auto w-full">
+            <p class="absolute left-[5%] top-[1%] flex h-32 w-32 -rotate-12 flex-col items-center justify-center rounded-full bg-aji text-center text-white lg:left-[3%] lg:top-[7%] lg:h-44 lg:w-44">
+                <span class="text-sm font-bold leading-tight lg:text-lg lg:leading-tight">Menú completo</span>
+                <span data-info="precio" class="font-display text-[1.6rem] font-extrabold leading-none lg:text-[2.2rem]"></span>
+            </p>
         </div>
     </section>
 
-    <!-- Barra de Información Práctica -->
-    <section id="ubicacion" class="scroll-mt-28 relative z-20 -mt-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-6">
-            
-            <!-- Info 1: Horario -->
-            <div class="flex items-start gap-4 p-6 rounded-2xl bg-dark-surface border border-white/5 shadow-xl">
-                <div class="w-12 h-12 rounded-full bg-wood/10 flex items-center justify-center flex-shrink-0">
-                    <svg aria-hidden="true" class="w-6 h-6 text-wood" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                    </svg>
-                </div>
-                <div>
-                    <h3 class="text-white font-medium text-lg mb-1">Horario de Atención</h3>
-                    <p class="text-gray-400 text-sm"><span data-info="dias"></span><br/><span data-info="horas"></span></p>
-                </div>
+    <!-- Datos prácticos -->
+    <section id="ubicacion" aria-label="Horario, ubicación y pago" class="on-dark relative z-10 bg-greda text-white">
+        <dl class="mx-auto grid max-w-7xl gap-8 px-5 py-10 sm:grid-cols-3 lg:gap-12 lg:px-8 lg:py-14">
+            <div>
+                <dt class="font-display text-2xl font-extrabold text-choclo">Cuándo</dt>
+                <dd class="mt-1.5"><span data-info="dias"></span><br><span data-info="horas"></span></dd>
             </div>
-
-            <!-- Info 2: Ubicación -->
-            <div class="flex items-start gap-4 p-6 rounded-2xl bg-dark-surface border border-white/5 shadow-xl">
-                <div class="w-12 h-12 rounded-full bg-wood/10 flex items-center justify-center flex-shrink-0">
-                    <svg aria-hidden="true" class="w-6 h-6 text-wood" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                    </svg>
-                </div>
-                <div>
-                    <h3 class="text-white font-medium text-lg mb-1">Ubicación</h3>
-                    <p class="text-gray-400 text-sm"><span data-info="lugar"></span><br/><span data-info="calle"></span></p>
-                    <a id="map-link" target="_blank" rel="noopener noreferrer" class="inline-block mt-2 text-sm font-medium text-wood hover:text-wood-light underline underline-offset-4 transition-colors">Cómo llegar</a>
-                </div>
+            <div>
+                <dt class="font-display text-2xl font-extrabold text-choclo">Dónde</dt>
+                <dd class="mt-1.5"><span data-info="lugar"></span><br><span data-info="calle"></span><br>
+                    <a id="map-link" target="_blank" rel="noopener noreferrer" class="inline-block py-1.5 font-bold text-choclo underline decoration-2 underline-offset-4 hover:text-white">Cómo llegar</a></dd>
             </div>
-
-            <!-- Info 3: Pago -->
-            <div class="flex items-start gap-4 p-6 rounded-2xl bg-dark-surface border border-wood/30 shadow-xl shadow-wood/5 relative overflow-hidden">
-                <div class="absolute top-0 right-0 w-24 h-24 bg-wood/5 rounded-bl-full"></div>
-                <div class="w-12 h-12 rounded-full bg-wood/10 flex items-center justify-center flex-shrink-0 relative z-10">
-                    <svg aria-hidden="true" class="w-6 h-6 text-wood" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path>
-                    </svg>
-                </div>
-                <div class="relative z-10">
-                    <h3 class="text-white font-medium text-lg mb-1">Método de Pago</h3>
-                    <p class="text-wood-light text-sm font-medium">Exclusivamente<br/>Transferencia Bancaria</p>
-                </div>
+            <div>
+                <dt class="font-display text-2xl font-extrabold text-choclo">Cómo pagas</dt>
+                <dd class="mt-1.5">Solo por transferencia.<br>Te enviamos los datos por WhatsApp.</dd>
             </div>
-
-        </div>
+        </dl>
     </section>
 
-    <!-- Contenedor del Menú -->
-    <section id="menu-container" class="scroll-mt-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 min-h-[40vh]">
-        <!-- El contenido del menú se inyectará aquí -->
-    </section>
+    <!-- El menú se dibuja aquí desde js/renderMenu.js -->
+    <section id="menu-container" aria-labelledby="menu-title" class="mx-auto -scroll-mt-6 min-h-[40vh] w-full max-w-7xl px-5 py-14 lg:px-8 lg:py-20"></section>
 
     </main>
 
-    <!-- Footer Simple -->
-    <footer class="mt-auto border-t border-white/5 py-8">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-gray-400 text-sm">
+    <footer class="on-dark mt-auto bg-greda py-8 text-center text-base text-white/80">
+        <div class="mx-auto max-w-7xl px-5 lg:px-8">
             &copy; 2026 Casa &amp; Bar. Todos los derechos reservados. Fotos referenciales.
         </div>
     </footer>
 
-
-    <!-- Scripts -->
     <script type="module" src="js/info.js"></script>
     <script type="module" src="js/renderMenu.js"></script>
     <script type="module" src="js/order.js"></script>

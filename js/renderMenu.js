@@ -1,107 +1,105 @@
 import { menuData } from './data.js';
-import { orderStore } from './state.js';
+import { orderStore, getMissingSteps } from './state.js';
 import { escapeHTML, sanitizeURL } from './utils.js';
 
 // ==========================================
 // GENERADORES DE TEMPLATE (HTML)
 // ==========================================
-const SOLD_OUT_BADGE = '<span class="shrink-0 px-2.5 py-1 rounded-full bg-black/60 text-gray-200 text-xs font-medium">Agotado</span>';
+const SOLD_OUT_BADGE = '<span class="shrink-0 rounded-full bg-greda px-2.5 py-0.5 text-sm font-bold text-white">Agotado</span>';
+
+const CHECK_ICON = '<svg aria-hidden="true" class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="4" d="M5 13l4 4L19 7"></path></svg>';
 
 const buildOptionButton = (category, { nombre, disponible }) => `
     <button type="button"
             data-category="${escapeHTML(category)}"
             data-value="${escapeHTML(nombre)}"
             ${disponible ? '' : 'disabled'}
-            class="menu-option group relative w-full text-left p-4 rounded-xl border border-white/5 bg-white/5 transition-all duration-200 overflow-hidden ${disponible ? 'hover:border-wood/40 hover:bg-white/10' : 'cursor-not-allowed'}">
-        <span class="flex items-center justify-between gap-3 relative z-10">
-            <span class="${disponible ? 'text-gray-300 group-hover:text-white transition-colors' : 'text-gray-400 line-through'}">${escapeHTML(nombre)}</span>
-            ${disponible ? '' : SOLD_OUT_BADGE}
-        </span>
-        <span class="option-selected-ring absolute inset-0 border-2 border-wood bg-wood/10 rounded-xl opacity-0 scale-95 transition-all duration-300 pointer-events-none"></span>
+            class="menu-option group inline-flex min-h-[3.25rem] items-center gap-3 rounded-full border-2 py-2.5 pl-3.5 pr-5 text-left font-bold leading-tight transition duration-200 ${disponible
+                ? 'border-greda/15 bg-white hover:border-greda active:scale-[.97] aria-pressed:border-greda aria-pressed:bg-greda aria-pressed:text-white'
+                : 'cursor-not-allowed border-dashed border-greda/30 text-greda-muted'}">
+        ${disponible ? `<span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 border-greda/30 text-transparent transition duration-200 group-aria-pressed:border-choclo group-aria-pressed:bg-choclo group-aria-pressed:text-greda">${CHECK_ICON}</span>` : ''}
+        <span class="${disponible ? '' : 'pl-1.5 line-through'}">${escapeHTML(nombre)}</span>
+        ${disponible ? '' : SOLD_OUT_BADGE}
     </button>
 `;
 
+const buildOptionGroup = (label, category, options) => `
+    <div role="group" aria-label="${escapeHTML(label)}" class="flex flex-wrap gap-2.5">
+        ${options.map(opt => buildOptionButton(category, opt)).join('')}
+    </div>
+`;
+
 const DISH_PLACEHOLDER = `
-    <div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-dark-lighter to-dark" aria-hidden="true">
-        <svg aria-hidden="true" class="w-14 h-14 text-wood/50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M6 3v5a3 3 0 006 0V3M9 3v18M18 21V3c-2.5 1.5-3.5 4.5-3.5 9H18"></path></svg>
+    <div class="flex h-full w-full items-center justify-center bg-choclo" aria-hidden="true">
+        <svg aria-hidden="true" class="h-16 w-16 text-greda" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 3v5a3 3 0 006 0V3M9 3v18M18 21V3c-2.5 1.5-3.5 4.5-3.5 9H18"></path></svg>
     </div>
 `;
 
 const buildDishImage = (especial, imgClass) => especial.imagenUrl
-    ? `<img src="${sanitizeURL(especial.imagenUrl)}" alt="${escapeHTML(especial.nombre)}" loading="lazy" class="dish-image w-full h-full object-cover ${imgClass}">`
+    ? `<img src="${sanitizeURL(especial.imagenUrl)}" alt="${escapeHTML(especial.nombre)}" loading="lazy" class="dish-image h-full w-full object-cover ${imgClass}">`
     : DISH_PLACEHOLDER;
 
-const buildSection = (stepNumber, title, contentHTML) => `
-    <section aria-labelledby="step-${stepNumber}" class="bg-dark-surface border border-white/5 rounded-2xl p-4 sm:p-6 md:p-8 shadow-xl relative overflow-hidden">
-        <h3 id="step-${stepNumber}" class="text-xl md:text-2xl font-serif text-white mb-6 flex items-center gap-3 relative z-10">
-            <span class="w-10 h-10 rounded-full bg-wood/10 text-wood flex items-center justify-center text-sm font-bold border border-wood/20 shrink-0">
-                ${stepNumber}
-            </span>
-            ${escapeHTML(title)}
-        </h3>
-        <div class="relative z-10">
-            ${contentHTML}
+/** `step` es el nombre que usa getMissingSteps() para el paso */
+const buildSection = (id, step, title, contentHTML) => `
+    <section aria-labelledby="step-${id}" class="border-t-2 border-greda/15 py-9 lg:py-11">
+        <div class="mb-5 flex items-baseline justify-between gap-4">
+            <h3 id="step-${id}" class="text-[2rem] leading-none lg:text-4xl">${escapeHTML(title)}</h3>
+            <span data-step="${escapeHTML(step)}" class="shrink-0 text-base font-bold"></span>
         </div>
+        ${contentHTML}
     </section>
 `;
 
-const buildFondoSection = () => {
-    const especialesHTML = menuData.fondos.especiales.map(esp => `
-        <article class="relative bg-dark-lighter border border-white/5 rounded-xl overflow-hidden flex flex-col group h-full">
-            <button type="button" aria-label="Elegir ${escapeHTML(esp.nombre)}" ${esp.disponible ? '' : 'disabled'} class="menu-option absolute inset-0 z-10 rounded-xl focus-visible:-outline-offset-4 ${esp.disponible ? '' : 'cursor-not-allowed'}" data-category="fondo-especial" data-value="${escapeHTML(esp.id)}">
-                <span class="option-selected-ring absolute inset-0 border-2 border-wood rounded-xl opacity-0 scale-95 transition-all duration-300 pointer-events-none"></span>
-            </button>
-            <div class="relative h-48 bg-dark overflow-hidden">
-                <div class="absolute inset-0 bg-gradient-to-t from-dark-lighter to-transparent z-10"></div>
-                ${esp.disponible ? '' : `<div class="absolute top-4 right-4 z-20">${SOLD_OUT_BADGE}</div>`}
-                ${buildDishImage(esp, 'opacity-70 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500')}
-            </div>
-            <div class="p-5 flex-grow flex flex-col justify-between relative z-20 pointer-events-none">
-                <div class="mb-4">
-                    <h4 class="text-xl font-serif text-white mb-2 group-hover:text-wood-light transition-colors">${escapeHTML(esp.nombre)}</h4>
-                    <p class="text-sm text-gray-400 line-clamp-2">${escapeHTML(esp.descripcion)}</p>
-                </div>
-                <button type="button" class="btn-detalle inline-flex items-center gap-2 text-sm text-wood hover:text-wood-light font-medium uppercase tracking-wider pointer-events-auto z-30 transition-colors w-max" data-id="${escapeHTML(esp.id)}" aria-label="Ver detalle de ${escapeHTML(esp.nombre)}">
-                    Ver detalle  
-                    <svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
-                </button>
-            </div>
-        </article>
-    `).join('');
+const buildSpecialCard = (esp) => `
+    <article class="group relative flex flex-col overflow-hidden rounded-3xl bg-white">
+        <button type="button" aria-label="Elegir ${escapeHTML(esp.nombre)}" ${esp.disponible ? '' : 'disabled'} class="menu-option peer absolute inset-0 z-20 rounded-3xl border-4 border-transparent transition duration-200 focus-visible:-outline-offset-8 aria-pressed:border-greda ${esp.disponible ? '' : 'cursor-not-allowed'}" data-category="fondo-especial" data-value="${escapeHTML(esp.id)}"></button>
+        <span class="absolute left-4 top-4 z-10 flex scale-75 items-center gap-2 rounded-full bg-greda py-1.5 pl-2 pr-3.5 text-base font-bold text-white opacity-0 transition duration-200 peer-aria-pressed:scale-100 peer-aria-pressed:opacity-100" aria-hidden="true">
+            <span class="flex h-6 w-6 items-center justify-center rounded-full bg-choclo text-greda">${CHECK_ICON}</span>Elegido
+        </span>
+        <div class="relative aspect-[3/2] overflow-hidden bg-greda">
+            ${esp.disponible ? '' : `<div class="absolute right-4 top-4 z-10">${SOLD_OUT_BADGE}</div>`}
+            ${buildDishImage(esp, `transition duration-500 ${esp.disponible ? 'group-hover:scale-105' : 'grayscale'}`)}
+        </div>
+        <div class="flex flex-grow flex-col p-5 lg:p-6">
+            <h4 class="text-2xl leading-tight">${escapeHTML(esp.nombre)}</h4>
+            <p class="mb-3 mt-2 leading-snug text-greda-muted">${escapeHTML(esp.descripcion)}</p>
+            <button type="button" class="btn-detalle relative z-30 mt-auto w-max py-2 font-bold text-aji underline decoration-2 underline-offset-4 hover:text-aji-dark" data-id="${escapeHTML(esp.id)}" aria-label="Ver detalle de ${escapeHTML(esp.nombre)}">Ver detalle</button>
+        </div>
+    </article>
+`;
 
-    return buildSection('2', 'Plato de Fondo', `
-        <div class="grid grid-cols-3 sm:flex gap-2 mb-6 sm:mb-8 border-b border-white/10 pb-4" role="tablist" aria-label="Tipo de plato de fondo">
-            <button type="button" role="tab" id="btn-tab-armado" aria-controls="tab-armado" class="fondo-tab" data-tab="armado">Arma tu plato</button>
-            <button type="button" role="tab" id="btn-tab-especial" aria-controls="tab-especial" class="fondo-tab" data-tab="especial">Especialidades</button>
-            <button type="button" role="tab" id="btn-tab-vegetariano" aria-controls="tab-vegetariano" class="fondo-tab" data-tab="vegetariano">Vegetariano</button>
+const TABS = [
+    ['armado', 'Arma tu plato'],
+    ['especial', 'Especialidades'],
+    ['vegetariano', 'Vegetariano']
+];
+
+const buildTab = ([tipo, label]) => `
+    <button type="button" role="tab" id="btn-tab-${tipo}" aria-controls="tab-${tipo}" data-tab="${tipo}" class="fondo-tab min-h-[2.75rem] rounded-full text-xs font-bold tracking-tight transition duration-200 hover:bg-choclo-light aria-selected:bg-choclo min-[360px]:text-[13px] min-[360px]:tracking-normal sm:px-6 sm:text-lg">${label}</button>
+`;
+
+const buildFondoSection = () => {
+    const { bases, proteinas, especiales, vegetariano } = menuData.fondos;
+    return buildSection('fondo', 'plato de fondo', 'Plato de fondo', `
+        <div class="mb-7 grid grid-cols-[1fr_1.2fr_1fr] rounded-full bg-white p-1.5 sm:inline-grid sm:grid-cols-3 sm:gap-1" role="tablist" aria-label="Tipo de plato de fondo">
+            ${TABS.map(buildTab).join('')}
         </div>
 
         <div id="tab-armado" role="tabpanel" aria-labelledby="btn-tab-armado" class="tab-content">
-            <div class="mb-4 text-sm font-medium text-wood uppercase tracking-wider flex items-center gap-2">
-                <div class="w-1.5 h-1.5 rounded-full bg-wood"></div> Elige tu Base
-            </div>
-            <div role="group" aria-label="Base" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                ${menuData.fondos.bases.map(opt => buildOptionButton('fondo-base', opt)).join('')}
-            </div>
-             
-            <div class="mt-8 mb-4 text-sm font-medium text-wood uppercase tracking-wider flex items-center gap-2">
-                <div class="w-1.5 h-1.5 rounded-full bg-wood"></div> Elige tu Proteína
-            </div>
-            <div role="group" aria-label="Proteína" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                ${menuData.fondos.proteinas.map(opt => buildOptionButton('fondo-proteina', opt)).join('')}
-            </div>
+            <p class="mb-3 font-bold">Primero, el acompañamiento</p>
+            ${buildOptionGroup('Acompañamiento', 'fondo-base', bases)}
+            <p class="mb-3 mt-7 font-bold">Ahora, la proteína</p>
+            ${buildOptionGroup('Proteína', 'fondo-proteina', proteinas)}
         </div>
 
         <div id="tab-especial" role="tabpanel" aria-labelledby="btn-tab-especial" class="tab-content hidden">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                ${especialesHTML}
+            <div class="grid gap-5 md:grid-cols-2">
+                ${especiales.map(buildSpecialCard).join('')}
             </div>
         </div>
 
         <div id="tab-vegetariano" role="tabpanel" aria-labelledby="btn-tab-vegetariano" class="tab-content hidden">
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                ${menuData.fondos.vegetariano.map(opt => buildOptionButton('fondo-vegetariano', opt)).join('')}
-            </div>
+            ${buildOptionGroup('Plato vegetariano', 'fondo-vegetariano', vegetariano)}
         </div>
     `);
 };
@@ -119,10 +117,6 @@ const getSelectedValue = ({ entrada, fondo, postre, jugo }, category) => ({
     'jugo': jugo
 }[category]);
 
-const TAB_BASE = 'fondo-tab px-0 sm:px-5 py-3 sm:py-2.5 text-[11px] min-[360px]:text-xs sm:text-base rounded-xl font-medium transition-all';
-const TAB_ACTIVE = `${TAB_BASE} bg-wood text-dark shadow-lg shadow-wood/20 active`;
-const TAB_INACTIVE = `${TAB_BASE} bg-white/5 text-gray-400 hover:text-white hover:bg-white/10 border border-transparent`;
-
 /**
  * Pinta en pantalla el menú activo. El estado manda: los clics solo lo modifican.
  */
@@ -132,12 +126,6 @@ const renderSelection = (container) => {
     container.querySelectorAll('.menu-option').forEach(btn => {
         const isSelected = btn.dataset.value === getSelectedValue(activeMenu, btn.dataset.category);
         btn.setAttribute('aria-pressed', isSelected);
-        btn.classList.toggle('border-transparent', isSelected);
-        const ring = btn.querySelector('.option-selected-ring');
-        ring.classList.toggle('opacity-100', isSelected);
-        ring.classList.toggle('scale-100', isSelected);
-        ring.classList.toggle('opacity-0', !isSelected);
-        ring.classList.toggle('scale-95', !isSelected);
     });
 
     const { tipo } = activeMenu.fondo;
@@ -145,14 +133,21 @@ const renderSelection = (container) => {
         const isCurrent = btn.dataset.tab === tipo;
         btn.setAttribute('aria-selected', isCurrent);
         btn.tabIndex = isCurrent ? 0 : -1; // Entre pestañas se avanza con las flechas
-        btn.className = isCurrent ? TAB_ACTIVE : TAB_INACTIVE;
     });
     container.querySelectorAll('.tab-content').forEach(content => {
         content.classList.toggle('hidden', content.id !== `tab-${tipo}`);
     });
 
+    const missing = getMissingSteps(activeMenu);
+    container.querySelectorAll('[data-step]').forEach(el => {
+        const isDone = !missing.includes(el.dataset.step);
+        el.textContent = isDone ? 'Listo' : 'Por elegir';
+        el.classList.toggle('text-albahaca', isDone);
+        el.classList.toggle('text-greda-muted', !isDone);
+    });
+
     container.querySelector('#menu-title').textContent =
-        activeIndex === 0 && menus.length < 2 ? 'Arma tu Menú de Hoy' : `Arma el Menú ${activeIndex + 1}`;
+        activeIndex === 0 && menus.length < 2 ? 'Arma tu menú de hoy' : `Arma el menú ${activeIndex + 1}`;
 };
 
 /**
@@ -170,7 +165,7 @@ const createModal = () => {
     const dialog = document.createElement('dialog');
     dialog.id = 'modal-dialog';
     dialog.setAttribute('aria-labelledby', 'modal-title');
-    dialog.className = 'bg-dark-surface text-white border border-wood/20 rounded-2xl p-0 w-[calc(100%-2rem)] max-w-lg max-h-[90dvh] overflow-y-auto shadow-2xl backdrop:bg-black/80';
+    dialog.className = 'w-[calc(100%-2rem)] max-w-lg max-h-[90dvh] overflow-y-auto rounded-3xl bg-white p-0 text-greda backdrop:bg-greda/80';
     dialog.addEventListener('click', (e) => {
         if (e.target === dialog || e.target.closest('.btn-close-modal')) dialog.close();
     });
@@ -185,23 +180,17 @@ const openModal = (especialId) => {
     const dialog = document.getElementById('modal-dialog') ?? createModal();
     dialog.innerHTML = `
         <div class="relative">
-            <button type="button" aria-label="Cerrar" class="btn-close-modal absolute top-4 right-4 z-20 bg-dark/60 hover:bg-wood text-white hover:text-dark rounded-full p-2 transition-all backdrop-blur-sm">
-                <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            <button type="button" aria-label="Cerrar" class="btn-close-modal absolute right-4 top-4 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white text-greda transition duration-200 hover:bg-choclo">
+                <svg aria-hidden="true" class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M6 18L18 6M6 6l12 12"></path></svg>
             </button>
-            <div class="relative h-64 bg-dark">
-                <div class="absolute inset-0 bg-gradient-to-t from-dark-surface to-transparent z-10"></div>
-                ${buildDishImage(especial, '')}
-            </div>
-            <div class="p-6 md:p-8 relative z-20 -mt-10">
-                <span class="inline-block px-3 py-1 bg-wood text-dark text-xs font-bold uppercase tracking-wider rounded-full mb-3">Especialidad</span>
-                <h2 id="modal-title" class="text-2xl md:text-3xl font-serif mb-3">${escapeHTML(especial.nombre)}</h2>
-                <p class="text-gray-300 mb-6 leading-relaxed text-sm md:text-base">${escapeHTML(especial.descripcion)}</p>
-                <div class="bg-dark/50 rounded-xl p-5 border border-white/5">
-                    <h3 class="text-wood text-sm font-bold uppercase tracking-wider mb-3">Ingredientes Destacados</h3>
-                    <ul class="grid grid-cols-2 gap-2">
-                        ${especial.ingredientes.map(ing => `<li class="flex items-start gap-2 text-sm text-gray-400"><span class="text-wood/50 mt-1">•</span> ${escapeHTML(ing)}</li>`).join('')}
-                    </ul>
-                </div>
+            <div class="aspect-[3/2] bg-greda">${buildDishImage(especial, '')}</div>
+            <div class="p-6 sm:p-8">
+                <h2 id="modal-title" class="text-3xl leading-tight">${escapeHTML(especial.nombre)}</h2>
+                <p class="mt-3 text-greda-muted">${escapeHTML(especial.descripcion)}</p>
+                <h3 class="mb-3 mt-6 text-xl">Qué lleva</h3>
+                <ul class="flex flex-wrap gap-2">
+                    ${especial.ingredientes.map(ing => `<li class="rounded-full bg-choclo-light px-4 py-1.5 text-base font-bold">${escapeHTML(ing)}</li>`).join('')}
+                </ul>
             </div>
         </div>
     `;
@@ -217,15 +206,15 @@ export function initMenuRender() {
     if (!container) return;
 
     container.innerHTML = `
-        <div class="mb-12 text-center">
-            <h2 id="menu-title" tabindex="-1" class="text-3xl md:text-4xl font-serif text-white font-bold mb-4 outline-none"></h2>
-            <div class="w-24 h-1 bg-wood mx-auto rounded-full"></div>
-        </div>
-        <div id="steps-container" class="space-y-8">
-            ${buildSection('1', 'Entradas', `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">${menuData.entradas.map(opt => buildOptionButton('entrada', opt)).join('')}</div>`)}
-            ${buildFondoSection()}
-            ${buildSection('3', 'Postres', `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">${menuData.postres.map(opt => buildOptionButton('postre', opt)).join('')}</div>`)}
-            ${buildSection('4', 'Jugos', `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">${menuData.jugos.map(opt => buildOptionButton('jugo', opt)).join('')}</div>`)}
+        <h2 id="menu-title" tabindex="-1" class="mb-8 text-[2.75rem] leading-[.95] outline-none lg:mb-10 lg:text-6xl"></h2>
+        <div class="lg:grid lg:grid-cols-[minmax(0,1fr)_23rem] lg:gap-14 xl:grid-cols-[minmax(0,1fr)_26rem] xl:gap-20">
+            <div>
+                ${buildSection('entrada', 'entrada', 'Entrada', buildOptionGroup('Entrada', 'entrada', menuData.entradas))}
+                ${buildFondoSection()}
+                ${buildSection('postre', 'postre', 'Postre', buildOptionGroup('Postre', 'postre', menuData.postres))}
+                ${buildSection('jugo', 'jugo', 'Jugo', buildOptionGroup('Jugo', 'jugo', menuData.jugos))}
+            </div>
+            <div id="tray-slot"></div>
         </div>
     `;
 

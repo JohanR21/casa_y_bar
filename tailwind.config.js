@@ -4,12 +4,14 @@ export default {
     theme: {
         extend: {
             colors: {
-                dark: { DEFAULT: '#111518', surface: '#1A2026', lighter: '#252D35' },
-                wood: { DEFAULT: '#C19B6C', dark: '#A68255', light: '#DBC19D' }
+                choclo: { DEFAULT: '#F9B82B', light: '#FFF1C9', dark: '#D98E04' },
+                greda: { DEFAULT: '#2A1712', soft: '#4A2E24', muted: '#6E4E40' },
+                aji: { DEFAULT: '#BE2A1A', dark: '#97190C' },
+                albahaca: '#2C6638'
             },
             fontFamily: {
-                sans: ['Inter', 'sans-serif'],
-                serif: ['"Playfair Display"', 'serif']
+                sans: ['Karla', 'sans-serif'],
+                display: ['Sansita', 'Georgia', 'serif']
             }
         }
     }

@@ -82,9 +82,8 @@ const renderStatus = () => {
     document.getElementById('status-text').textContent = text;
 
     const dot = document.getElementById('status-dot');
-    dot.classList.toggle('bg-wood', isOpen);
-    dot.classList.toggle('animate-pulse', isOpen);
-    dot.classList.toggle('bg-gray-500', !isOpen);
+    dot.classList.toggle('bg-albahaca', isOpen);
+    dot.classList.toggle('bg-greda-muted', !isOpen);
 };
 
 renderInfo();

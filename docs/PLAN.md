@@ -96,14 +96,14 @@ Que el restaurante edite el menú sin tocar código (planilla de Google o panel 
 - Confirmado por J. Rave: el nombre es "Casa & Bar".
 - ⟨verificar⟩ Despacho a Las Condes, Lo Barnechea y Vitacura, como proponía la primera versión, y su costo.
 - ⟨verificar⟩ Si están en Uber Eats, el enlace real del local.
-- Alojamiento: revisar las condiciones del plan de Vercel antes de usar el sitio como comercial.
+- Alojamiento: el plan gratuito de Vercel es solo para uso personal o no comercial (revisado el 29-12-2026). Antes del uso comercial hay que pasar a Vercel Pro o mover el sitio a Cloudflare Pages.
 - Fotos propias: portada, pastel de choclo y cazuela. Mientras tanto hay fotos referenciales, y el pie de página lo dice.
 
 ## Origen de las fotos
 
 | Archivo | Origen | Licencia |
 |---|---|---|
-| `portada-*.webp`, `compartir.jpg` | Unsplash | Licencia de Unsplash |
+| `paila-*.webp`, `compartir.jpg` | Recorte de la foto del pastel de choclo, con el borde de greda dibujado | CC0 |
 | `pastel-de-choclo.webp` | [Wikimedia Commons, Marieloreto](https://commons.wikimedia.org/wiki/File:Pastel_de_choclo_-_Flickr_-_Marieloreto.jpg) | CC0 |
 | `cazuela-de-ave.webp` | [Wikimedia Commons, Marieloreto](https://commons.wikimedia.org/wiki/File:Cazuela_de_ave_-_Flickr_-_Marieloreto.jpg) | CC0 |
 
@@ -115,4 +115,5 @@ Que el restaurante edite el menú sin tocar código (planilla de Google o panel 
 | Fase 1 | Lista (29-12-2026), publicada |
 | Fase 2 | Lista (29-12-2026), publicada |
 | Fase 3 | Lista (29-12-2026), publicada |
+| Rediseño (paila, colores cálidos y bandeja) | Listo (29-12-2026), sin publicar |
 | Fase 4 | Guía lista y fotos referenciales puestas. Faltan fotos propias, dominio y los datos por confirmar |

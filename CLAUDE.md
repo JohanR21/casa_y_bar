@@ -49,7 +49,8 @@ node --test
 | `js/schedule.js` | `getOpenStatus()`: abierto o cerrado según la hora de Chile, no la del visitante |
 | `js/state.js` | `orderStore`: el pedido (lista de menús, uno activo), `canSubmit()` y qué le falta a cada menú |
 | `js/renderMenu.js` | Dibuja el menú, maneja clics, pestañas y el modal de detalle |
-| `js/order.js` | Barra inferior con el total |
+| `js/order.js` | Bandeja con el total: barra inferior en celular, panel al costado en escritorio |
+| `js/tray.js` | Dibujos de la bandeja. Se eligen por palabras del nombre ("ensalada", "frutilla"); si ninguna calza, usa uno general |
 | `js/summary.js` | Ventana para revisar, editar o quitar menús y enviar el pedido |
 | `js/message.js` | Texto y enlace de WhatsApp, y total del pedido. No toca la página |
 
@@ -60,7 +61,8 @@ Flujo: clic → `orderStore.setCategory()` → evento `order:change` → `render
 - JavaScript puro con módulos ES. Sin frameworks salvo que el plan lo decida.
 - Funciones y variables en inglés; términos del menú (`entrada`, `fondo`, `postre`) en español, como ya está. Textos visibles, comentarios y commits en español de Chile.
 - Todo dato que entre a un `innerHTML` pasa por `escapeHTML()`, y toda URL por `sanitizeURL()`. En el mensaje de WhatsApp se usa `encodeURIComponent`, no `escapeHTML`.
-- Colores de marca: `dark` (fondos) y `wood` (acento). Títulos en Playfair Display, texto en Inter.
+- Colores de marca: `choclo` (amarillo, portada y acento), `greda` (café oscuro, texto y bloques), `aji` (rojo, acción principal y precio) y `albahaca` (verde, "abierto" y "listo"). Títulos en Sansita (`font-display`), texto en Karla.
+- La bandeja ilustrada es la pieza llamativa. El resto va sobrio: sin sombras, degradados ni animaciones de adorno.
 - Diseñar primero para 375 px: el pedido se hace desde el celular.
 - El nombre y el comentario del cliente van solo en el mensaje de WhatsApp. No se guardan ni se envían a otro servicio.
 
